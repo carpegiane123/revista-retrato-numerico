@@ -181,18 +181,28 @@
     if (valor) valor.addEventListener("click", () => aplicarEscala(1, true));
   }
 
-  /* ---- Imprimir / salvar em PDF ---- */
-  // Antes de imprimir, abrimos todas as respostas (<details>) para saírem no PDF.
-  // Depois de imprimir, fechamos de novo só as que estavam fechadas.
+ /* ---- Imprimir / salvar em PDF ---- */
+  // Antes de imprimir, abrimos todas as respostas (<details>) e colocamos no tema claro para o PDF sair legível.
+  // Depois de imprimir, fechamos de novo as respostas e voltamos para o tema que estava antes.
   let detalhesFechados = [];
+  let temaAntesImprimir = null;
 
   function abrirDetalhesParaImprimir() {
     detalhesFechados = $$("details").filter((d) => !d.open);
     detalhesFechados.forEach((d) => { d.open = true; });
+    if (temaAntesImprimir === null) {
+      temaAntesImprimir = raiz.getAttribute("data-tema") || "";
+    }
+    raiz.setAttribute("data-tema", "claro");
   }
   function restaurarDetalhes() {
     detalhesFechados.forEach((d) => { d.open = false; });
     detalhesFechados = [];
+    if (temaAntesImprimir !== null) {
+      if (temaAntesImprimir) raiz.setAttribute("data-tema", temaAntesImprimir);
+      else raiz.removeAttribute("data-tema");
+      temaAntesImprimir = null;
+    }
   }
 
   function iniciarImpressao() {
@@ -210,7 +220,7 @@
       else if (consulta.addListener) consulta.addListener(aoMudar);
     }
   }
-
+  
   /* ---- Voltar ao topo ---- */
   function iniciarTopo() {
     const b = $("btn-topo");
