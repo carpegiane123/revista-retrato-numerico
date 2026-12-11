@@ -1945,9 +1945,8 @@ progress::-moz-progress-bar { background: var(--azul); }
 
 @media (max-width: 640px) {
   .tabela-dados,
-  .tabela-cola { display: block; overflow-x: auto; }
+  .tabela-cola { display: table; width: 100%; }
 }
-
 
 /* ==========================================================================
    18. MOVIMENTO REDUZIDO
