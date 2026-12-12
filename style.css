@@ -2264,3 +2264,29 @@ progress::-moz-progress-bar { background: var(--azul); }
   font-size: 0.98rem;
   line-height: 1.55;
 }
+
+/* Moldura para o mapa temático da Reportagem 3 */
+.figura-mapa {
+  margin: 1.8rem 0;
+  padding: 0.9rem;
+  background: var(--cartao);
+  border: 1px solid var(--linha-forte);
+  border-top: 3px solid var(--destaque);
+  border-radius: var(--raio);
+}
+.figura-mapa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linha);
+  background: #ffffff;
+}
+.figura-mapa figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+@media print {
+  .figura-mapa { padding: 3mm; background: #fff; }
+  .figura-mapa img { max-height: 135mm; width: auto; margin-inline: auto; }
+}
