@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- ===================== CABEÇALHO TÉCNICO (<head>) ===================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conta de Gente · O Brasil em Pirâmides: revista digital de divulgação científica</title>
-  <meta name="description" content="Revista digital de divulgação científica sobre demografia, Censo do IBGE, média e mediana, Índice de Gini, IDH e leitura crítica de gráficos. Textos explicados desde a base e ferramentas interativas.">
+  <meta name="description" content="Revista digital de divulgação científica sobre demografia, Censo do IBGE, média e mediana, Índice de Gini, IDH e leitura crítica de gráficos.">
   <meta name="author" content="Miguel Carpegiane, Juan Pablo e Lívia Érica">
   <meta name="theme-color" content="#f6f0e4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Conta de Gente · O Brasil em Pirâmides">
-  <meta property="og:description" content="Revista digital de divulgação científica: Censo, pirâmide etária, média e mediana, Índice de Gini, IDH e leitura crítica de gráficos.">
+  <meta property="og:description" content="Censo, pirâmide etária, média e mediana, Índice de Gini, IDH e leitura crítica de gráficos.">
   <meta property="og:locale" content="pt_BR">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f6f0e4'/%3E%3Crect x='26' y='10' width='12' height='12' rx='2' fill='%23196b3b'/%3E%3Crect x='18' y='26' width='28' height='12' rx='2' fill='%23196b3b'/%3E%3Crect x='10' y='42' width='44' height='12' rx='2' fill='%23196b3b'/%3E%3C/svg%3E">
@@ -32,14 +31,11 @@
 
   <noscript>
     <p class="aviso-noscript">
-      Esta edição tem simuladores interativos que dependem de JavaScript. As matérias e os números continuam
+      Esta edição tem simuladores interativos que dependem de JavaScript. Os textos e os números continuam
       disponíveis normalmente, mas para mexer nos controles da seção “Mão na massa”, ative o JavaScript no navegador.
     </p>
   </noscript>
 
-  <!-- =====================================================================
-       BLOCO 1 — CABEÇALHO DA REVISTA (masthead)
-       ===================================================================== -->
   <header class="masthead">
     <div class="masthead__topo">
       <p class="masthead__edicao">Edição nº 1 · Outubro de 2026 · Revista digital de divulgação científica</p>
@@ -57,7 +53,6 @@
     <p class="masthead__lema">Números, pessoas e o Brasil, explicados com clareza desde a base</p>
   </header>
 
-  <!-- Menu fora do header para que position: sticky acompanhe toda a leitura -->
   <nav id="menu-secoes" class="menu-secoes sem-impressao" aria-label="Seções da revista">
     <ul>
       <li><a href="#editorial">Editorial</a></li>
@@ -78,9 +73,6 @@
 
   <main id="conteudo">
 
-    <!-- =====================================================================
-         BLOCO 2 — CAPA
-         ===================================================================== -->
     <section class="capa" id="capa" aria-labelledby="capa-titulo">
       <p class="capa__chapeu">Matemática · Geografia · História</p>
       <h2 id="capa-titulo" class="capa__titulo">O Brasil em Pirâmides</h2>
@@ -120,25 +112,22 @@
       </figure>
 
       <ul class="capa__chamadas">
-        <li><a href="#reportagem-censo"><strong>Quem conta o Brasil?</strong> A trajetória do Censo desde 1872 e o que a mudança da pirâmide etária mostra sobre o país.</a></li>
-        <li><a href="#reportagem-media"><strong>O bilionário que entrou na sala.</strong> Por que a expressão “em média” atrapalha a leitura de salários e rendimentos.</a></li>
+        <li><a href="#reportagem-censo"><strong>Quem conta o Brasil?</strong> A história do Censo desde 1872 e o que a mudança da pirâmide etária mostra sobre o país.</a></li>
+        <li><a href="#reportagem-media"><strong>O bilionário que entrou na sala.</strong> Por que a expressão “em média” atrapalha na hora de ler salários e rendas.</a></li>
         <li><a href="#reportagem-indicadores"><strong>Um bolo, três notas.</strong> Como funcionam o Índice de Gini e o IDH para medir desigualdade e desenvolvimento.</a></li>
-        <li><a href="#reportagem-graficos"><strong>Gráficos que mentem dizendo a verdade.</strong> O papel da escala, da área e do recorte de tempo na distorção visual.</a></li>
+        <li><a href="#reportagem-graficos"><strong>Gráficos que mentem dizendo a verdade.</strong> Como a escala, o tamanho dos desenhos e o recorte de tempo mudam o que você vê.</a></li>
       </ul>
 
       <p class="capa__assinatura">
-        Pelos estudantes: Miguel Carpegiane Marques Farias (Licenciatura em Matemática), Juan Pablo de Lima Gomes (Licenciatura em Matemática) e Lívia Érica da Silva Nascimento (Geografia)
+        Por Miguel Carpegiane Marques Farias (Licenciatura em Matemática), Juan Pablo de Lima Gomes (Licenciatura em Matemática) e Lívia Érica da Silva Nascimento (Licenciatura em Geografia)
       </p>
     </section>
 
-    <!-- =====================================================================
-         BLOCO 2B — O BRASIL EM CINCO NÚMEROS
-         ===================================================================== -->
     <section class="numeros" id="brasil-em-numeros" aria-labelledby="numeros-titulo">
       <h2 id="numeros-titulo">O Brasil em cinco números</h2>
       <p class="numeros__intro">
-        Um resumo rápido antes de começar as reportagens. Cada número vem com o ano e o órgão responsável. Esse é o
-        primeiro cuidado importante para não interpretar estatística pública solta.
+        Antes de entrar nas matérias, vale olhar cinco dados básicos juntos, cada um com ano e órgão responsável.
+        Sem esse contexto, qualquer estatística vira número solto.
       </p>
       <ul class="numeros__lista">
         <li>
@@ -169,22 +158,19 @@
       </ul>
     </section>
 
-    <!-- =====================================================================
-         BLOCO 3 — SUMÁRIO + COMO LER ESTA REVISTA
-         ===================================================================== -->
     <section class="sumario" id="sumario" aria-labelledby="sumario-titulo">
       <h2 id="sumario-titulo">Nesta edição</h2>
 
       <ol class="sumario__lista">
-        <li><a href="#editorial"><span class="genero">Editorial</span> <span class="sumario__titulo">Um pote de feijão e uma pergunta</span></a></li>
+        <li><a href="#editorial"><span class="genero">Editorial</span> <span class="sumario__titulo">Contar pessoas não é como contar objetos parados</span></a></li>
         <li><a href="#reportagem-censo"><span class="genero">Reportagem</span> <span class="sumario__titulo">Quem conta o Brasil? Do Censo de 1872 à pirâmide em forma de barril</span></a></li>
-        <li><a href="#cronica"><span class="genero">Crônica</span> <span class="sumario__titulo">O pote de feijão bate à porta (ficção)</span></a></li>
+        <li><a href="#cronica"><span class="genero">Crônica</span> <span class="sumario__titulo">O portão azul no fim da rua (ficção)</span></a></li>
         <li><a href="#reportagem-media"><span class="genero">Reportagem</span> <span class="sumario__titulo">O bilionário que entrou na sala: média, mediana e a realidade da renda</span></a></li>
         <li><a href="#reportagem-indicadores"><span class="genero">Reportagem</span> <span class="sumario__titulo">Um bolo, três notas: Índice de Gini e IDH</span></a></li>
         <li><a href="#reportagem-graficos"><span class="genero">Reportagem</span> <span class="sumario__titulo">Gráficos que mentem dizendo a verdade</span></a></li>
         <li><a href="#resenha"><span class="genero">Resenha</span> <span class="sumario__titulo">O pequeno clássico que ensinou a desconfiar de gráficos</span></a></li>
         <li><a href="#guia-pratico"><span class="genero">Guia prático</span> <span class="sumario__titulo">Sete perguntas antes de compartilhar um número</span></a></li>
-        <li><a href="#perguntas"><span class="genero">Perguntas e respostas</span> <span class="sumario__titulo">Perguntas diretas, respostas claras</span></a></li>
+        <li><a href="#perguntas"><span class="genero">Perguntas e respostas</span> <span class="sumario__titulo">Dúvidas frequentes sobre dados e censos</span></a></li>
         <li><a href="#glossario"><span class="genero">Glossário</span> <span class="sumario__titulo">Termos técnicos traduzidos</span></a></li>
         <li><a href="#autores"><span class="genero">Expediente</span> <span class="sumario__titulo">Quem faz a revista</span></a></li>
         <li><a href="#referencias"><span class="genero">Referências</span> <span class="sumario__titulo">De onde vieram os dados (ABNT)</span></a></li>
@@ -194,295 +180,224 @@
       <aside class="box box--dica" aria-labelledby="como-ler-titulo">
         <h3 id="como-ler-titulo">Como ler esta edição</h3>
         <p>
-          As seções seguem uma sequência pensada para a leitura, mas cada reportagem funciona de forma independente e
-          pode ser lida na ordem que você achar mais interessante.
+          As seções seguem uma ordem pensada para ir do mais simples ao mais complicado, mas cada reportagem fecha seu
+          próprio assunto e dá para ler na ordem que você preferir.
         </p>
         <p>
-          No meio dos textos aparecem três tipos de quadro de apoio. Os blocos de <strong>“Curiosidade”</strong> e
-          <strong>“Conta de cabeça”</strong> trazem fatos históricos e explicações passo a passo sem cortar o fio da
-          matéria. Já os quadros <strong>“Mão na massa”</strong> reúnem simuladores interativos: mexendo nos controles e
-          botões, dá para ver na hora o efeito de cada mudança nos resultados.
+          No meio das matérias aparecem quadros com notas históricas, origem de palavras e contas passo a passo, além de
+          seis simuladores na seção <strong>“Mão na massa”</strong> para mexer em médias, pirâmides e escalas direto na
+          tela.
         </p>
         <p>
-          Se precisar guardar uma cópia, use o botão <strong>“Salvar em PDF”</strong> lá no cabeçalho: a página se adapta
-          sozinha para o formato de impressão.
+          Se precisar guardar uma cópia, o botão <strong>“Salvar em PDF”</strong> no topo ajusta a página para impressão
+          em folha A4.
         </p>
       </aside>
     </section>
 
-    <!-- =====================================================================
-         BLOCO 4 — EDITORIAL
-         ===================================================================== -->
     <article class="editorial" id="editorial" aria-labelledby="editorial-titulo">
       <p class="genero-etiqueta">Editorial · <span class="tempo-leitura">leitura de cerca de 3 min</span></p>
-      <h2 id="editorial-titulo">Um pote de feijão e uma pergunta</h2>
+      <h2 id="editorial-titulo">Contar pessoas não é como contar objetos parados</h2>
 
       <p>
-        Pensa numa tarefa que parece bem simples: alguém bota um pote de vidro cheio de feijão em cima da mesa e
-        pergunta quantos grãos tem ali dentro. Contar um por um ia tomar tempo, mas dava para fazer. Agora tente
-        aumentar esse pote até o tamanho de um país continental, troque os grãos por moradores e adicione um detalhe que
-        complica tudo: enquanto a contagem ainda está acontecendo, pessoas nascem, envelhecem, mudam de cidade ou não
-        estão em casa quando o recenseador bate na porta. Esse é, basicamente, o tamanho do desafio de contar o Brasil.
+        Quando a gente pensa em contar população, parece tarefa simples de lista: anotar quantas pessoas moram em cada
+        casa e somar tudo no fim. Só que um país do tamanho do Brasil nunca fica parado esperando a pesquisa acabar.
+        Enquanto a coleta ainda acontece nos bairros e na zona rural, nascem crianças, gente muda de cidade, famílias
+        diminuem e muita casa passa o dia fechada porque todo mundo saiu para trabalhar. Fazer um censo é tentar
+        fotografar uma coisa que não para de mexer.
       </p>
 
       <p>
-        Esta revista acabou ganhando fôlego próprio
-        na conversa entre duas formações diferentes: dois de nós cursamos Licenciatura em Matemática; a outra integrante,
-        Geografia. À primeira vista, parece que cada área anda por um caminho separado, com equações de um lado e mapas
-        territoriais de outro. Mas quando fomos pesquisar população, renda e desigualdade, percebemos que a gente estava
-        olhando para a mesma realidade por janelas que se completam. A Matemática traz as ferramentas de medida, a
-        Geografia mostra onde e sobre quem esses números caem, e a História lembra que, por trás de toda estatística,
-        existiram pessoas reais em situações concretas de vida.
+        Esta revista saiu da conversa entre duas licenciaturas do IFRN que muita gente acha distantes uma da outra: dois
+        de nós fazemos Matemática e a outra integrante cursa Geografia. No começo parecia que cada área ia puxar para um
+        lado (contas de um, território de outro), mas na prática as perguntas eram as mesmas. A Matemática ajuda a
+        montar a medida certa, a Geografia mostra onde cada desigualdade cai no mapa e a História lembra que o que se
+        pergunta num questionário muda junto com o país.
       </p>
 
       <blockquote class="citacao">
-        Um número isolado não é bom nem enganoso. O que define o sentido dele é quem produziu, com qual método foi
-        calculado e o que escolheram mostrar ou deixar de fora ao lado dele.
+        Antes de aceitar qualquer estatística, vale olhar três coisas: quem fez a conta, qual foi o critério escolhido e
+        o que ficou fora da tabela.
       </blockquote>
 
       <p>
-        Na hora de escrever estas páginas, combinamos uma ideia clara: falar com o leitor que não é especialista,
-        mantendo o cuidado nos conceitos, mas sem exigir que ninguém chegue sabendo estatística ou demografia. Explicar
-        de um jeito simples não quer dizer empobrecer o assunto; quer dizer responder com seriedade às perguntas básicas
-        que muitas vezes ficam sem resposta por receio de parecerem bobas demais. Sempre que algum termo técnico aparece
-        no texto, a gente desmonta ele com exemplos comuns antes de partir para os dados oficiais.
+        A ideia aqui foi escrever para quem não trabalha com estatística nem precisa lembrar de fórmula para acompanhar
+        o assunto. Quando aparece um termo mais técnico (mediana, curva de Lorenz ou média geométrica), primeiro
+        explicamos o raciocínio com um exemplo simples e depois vamos para os dados do IBGE e do PNUD.
       </p>
 
       <p>
-        Esta edição passa por quatro eixos principais. No primeiro, acompanhamos como o Brasil se conta desde o Censo de
-        1872 e o que o formato da <em>pirâmide etária</em> revela sobre o passado e os próximos anos. No segundo,
-        olhamos porque a “média” muitas vezes distorce a leitura de salários e como a <em>mediana</em> ajuda a corrigir
-        essa visão. No terceiro, traduzimos dois indicadores muito citados no noticiário: o <em>Índice de Gini</em> e o
-        <em>IDH</em>. Por fim, no quarto, mostramos os recursos visuais que fazem um gráfico levar a conclusões erradas
-        sem precisar alterar um único algarismo.
+        Ao longo da edição passamos por quatro assuntos que vivem aparecendo no noticiário: a história do Censo desde
+        1872 e a virada da pirâmide etária; a diferença entre média e mediana na hora de falar de salário; o funcionamento
+        do Índice de Gini e do IDH (incluindo um mapa do nosso próprio estado, o Rio Grande do Norte); e os recursos
+        visuais que fazem um gráfico enganar mesmo sem mexer em nenhum algarismo.
       </p>
 
       <p>
-        Nos simuladores da seção “Mão na massa”, dá para testar os conceitos na prática, tentando e comparando. Mais no
-        final, juntamos um guia rápido de checagem para o dia a dia, para evitar cair em número solto.
-      </p>
-
-      <p>
-        Vale ainda um aviso importante que combina com a proposta da revista: estatística pública muda ao longo do
-        tempo. Os números citados aqui foram conferidos em novembro de 2026 em fontes oficiais e reportagens baseadas
-        nelas, mas órgãos como o IBGE atualizam suas séries históricas quando entram novas bases censitárias. Por isso,
-        anotamos ano, edição e referência de cada dado. Leia com calma, confira as fontes e continue perguntando. Boa
-        leitura.
+        Vale também lembrar que estatística pública passa por revisões. Conferimos os números oficiais em outubro de
+        2026 nas bases do IBGE, do Atlas Brasil, do INMET e do PNUD, mas projeções e pesquisas contínuas sofrem ajustes
+        quando saem novas edições. Por isso, cada bloco traz ano, fonte e recorte exato. Boa leitura.
       </p>
 
       <p class="assinatura">
-        Miguel Carpegiane, Juan Pablo e Lívia Érica, IFRN, outubro de 2026.
+        Miguel Carpegiane, Juan Pablo e Lívia Érica · IFRN, Campus Natal-Central · outubro de 2026.
       </p>
     </article>
 
-    <!-- =====================================================================
-         BLOCO 5 — REPORTAGEM 1: CENSO, DEMOGRAFIA E A PIRÂMIDE ETÁRIA
-         ===================================================================== -->
     <article class="reportagem" id="reportagem-censo" aria-labelledby="rep1-titulo">
       <p class="genero-etiqueta">Reportagem · Demografia e História · <span class="tempo-leitura">leitura de cerca de 12 min</span></p>
       <h2 id="rep1-titulo">Quem conta o Brasil?</h2>
       <p class="linha-fina">
-        Em 1872, o Império realizou o primeiro levantamento nacional de seus habitantes. Cento e cinquenta anos depois, o
-        desenho dessa população mudou de silhueta: a base afinou, o meio ficou mais largo e a antiga pirâmide passou a
+        Em 1872, o Império fez o primeiro levantamento nacional de seus habitantes. Cento e cinquenta anos depois, o
+        desenho dessa população mudou de cara: a base afinou, o meio ficou mais largo e a antiga pirâmide passou a
         lembrar um barril.
       </p>
-
-      <aside class="box box--objetivos" aria-labelledby="obj1-titulo">
-        <p class="box__selo">Nesta reportagem você vai aprender</p>
-        <h4 id="obj1-titulo" class="so-leitor">Objetivos de leitura</h4>
-        <ul>
-          <li>por que os países realizam censos e como aconteceu o levantamento de 1872;</li>
-          <li>a diferença na prática entre censo e pesquisa por amostra;</li>
-          <li>como ler uma pirâmide etária e por que a silhueta do Brasil está mudando;</li>
-          <li>o que significam “idade mediana” e “índice de envelhecimento”.</li>
-        </ul>
-      </aside>
 
       <h3>Por que um país precisa contar sua população</h3>
 
       <p>
-        Na cozinha de uma escola pública, a equipe da merenda precisa saber quantos alunos foram naquele dia antes de
-        colocar as panelas no fogo: sem essa informação, corre o risco de faltar comida ou de gerar desperdício. Em
-        escala nacional, o planejamento de políticas públicas segue a mesma lógica. Para decidir quantas escolas
-        construir, quantas doses de vacina comprar, onde ampliar o transporte público e quantos profissionais de saúde
-        formar, o Estado depende de dados confiáveis sobre quantos habitantes existem, qual a distribuição por idade e
-        onde essas pessoas moram. Sem essa base, qualquer governo decide às cegas.
+        Quem coordena a merenda de uma escola precisa saber quantos alunos foram naquele dia antes de colocar as panelas
+        no fogo: se chutar para baixo, falta comida; se exagerar demais, vai tudo fora no fim do turno. No planejamento
+        público de um país inteiro a lógica é bem parecida. Decidir quantas escolas abrir, quantas vacinas comprar ou
+        onde ampliar linha de ônibus depende de saber quantas pessoas moram em cada município e em que idade elas estão.
       </p>
 
       <p>
-        A ciência que cuida desse estudo se chama <strong>Demografia</strong>. A palavra vem do grego: <em>demos</em>
-        significa “povo” e <em>graphein</em> significa “escrever” ou “descrever”. Então é justamente a disciplina que
-        descreve as populações humanas (quantos somos, quantos nascem, quantos morrem, quem muda de região e como essa
-        estrutura vai se transformando com o tempo).
+        A área que estuda essas mudanças é a <strong>Demografia</strong>. O nome vem do grego <em>demos</em> (povo) e
+        <em>graphein</em> (descrever), ou seja, o estudo de quantos somos, quantos nascem, quantos morrem e como a
+        população vai se espalhando pelo território com o tempo.
       </p>
 
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
-        <h4>A origem da palavra “censo”</h4>
+        <p class="box__selo">Etimologia</p>
+        <h4>De onde vem a palavra “censo”</h4>
         <p>
-          Na Roma Antiga, magistrados registravam de tempos em tempos os cidadãos e seus bens com dois objetivos bem
-          práticos: saber quem podia entrar para o exército e organizar a cobrança de impostos. Dessa prática veio o
-          termo em latim <em>census</em>, origem da palavra <strong>censo</strong>. No vocabulário técnico também
-          aparecem bastante <strong>recenseamento</strong> (sinônimo de censo) e <strong>recenseador</strong> (o
-          profissional que vai às casas coletar os dados).
+          Na Roma Antiga, magistrados anotavam de tempos em tempos os moradores e seus bens para duas coisas bem práticas:
+          saber quem podia servir no exército e organizar a cobrança de impostos. Desse registro veio o termo latino
+          <em>census</em>, origem de <strong>censo</strong>, <strong>recenseamento</strong> e <strong>recenseador</strong>.
         </p>
       </aside>
 
       <h3>1872: o primeiro recenseamento do Império</h3>
 
       <p>
-        Antes de 1872, o Brasil nunca tinha feito uma contagem simultânea de toda a sua população. Haviam apenas
-        estimativas gerais e levantamentos parciais, como as contagens feitas na cidade do Rio de Janeiro em 1799 e
-        1821, ou em São Paulo ainda no século XVIII, que não davam conta de montar um retrato inteiro do território.
+        Antes de 1872, o Brasil nunca tinha feito uma contagem ao mesmo tempo de todo o território. Só existiam
+        estimativas soltas e levantamentos locais, como os do Rio de Janeiro em 1799 e 1821 ou os de São Paulo no século
+        XVIII, sem cobrir o país inteiro.
       </p>
 
       <p>
-        Em 1870, uma lei imperial criou a Diretoria Geral de Estatística para organizar essa operação. Dois anos mais
-        tarde, tomando como data de referência o dia 1º de agosto de 1872, foi feito o primeiro levantamento nacional: o
-        <em>Recenseamento da População do Império do Brasil</em>. O total apurado fechou em
-        <strong>9.930.478 habitantes</strong>. Os quadros de cada província e do Município Neutro (a cidade do Rio de
-        Janeiro, então capital do Império) foram publicados entre 1873 e 1876 pela Typographia de G. Leuzinger &amp;
-        Filhos em <strong>12 volumes</strong>.
+        Em 1870 nasceu a Diretoria Geral de Estatística, e em 1º de agosto de 1872 saiu o primeiro levantamento
+        nacional: o <em>Recenseamento da População do Império do Brasil</em>, que contou <strong>9.930.478
+        habitantes</strong>. Os quadros por província e pelo Município Neutro (a cidade do Rio de Janeiro) foram
+        impressos entre 1873 e 1876 em <strong>12 volumes</strong> pela Typographia de G. Leuzinger &amp; Filhos.
       </p>
 
       <p>
-        Um detalhe metodológico chama atenção até hoje: já na estreia, o Censo juntou contagem direta com estimativa
-        técnica. Em 32 paróquias, os dados não puderam ser recolhidos na data marcada; para não deixar buracos no
-        resultado nacional, os responsáveis estimaram a população desses lugares em 181.583 moradores. Somando contados
-        e estimados, o total chegava perto de <strong>10,1 milhões de habitantes</strong>. Comparando com hoje, o Brasil
-        inteiro de 1872 era menor do que um único município brasileiro atual: no Censo 2022, só a cidade de São Paulo
-        tinha 11.451.999 moradores. E o país de hoje, com mais de 203 milhões de habitantes, passa de vinte vezes a
-        população daquele Império.
+        Logo nessa estreia o levantamento juntou contagem de campo com estimativa: em 32 paróquias a coleta não chegou a
+        tempo, e o órgão calculou mais 181.583 moradores para fechar o quadro nacional perto de <strong>10,1 milhões de
+        pessoas</strong>. Só para ter uma ideia da escala, o Brasil inteiro de 1872 caberia dentro de um único município
+        atual: no Censo 2022, apenas a cidade de São Paulo tinha 11.451.999 habitantes.
       </p>
 
       <p>
-        Tem também um dado histórico que não dá para ignorar. Em 1872, dezesseis anos antes da abolição, o trabalho
-        escravo ainda estruturava o país. O recenseamento contou <strong>1.510.806 pessoas escravizadas</strong> (mais
-        ou menos 15 em cada 100 habitantes). Por ter sido o único censo nacional a registrar a escravidão no território
-        inteiro, esses volumes são uma fonte primária muito importante para historiadores e sociólogos. Eles mostram
-        que contar populações nunca é uma tarefa neutra: as perguntas escolhidas (condição jurídica, instrução,
-        religião, profissão) refletem o que a sociedade daquela época achava essencial classificar.
+        Tem também um dado histórico que não dá para deixar de fora. Feito dezesseis anos antes da Lei Áurea, o censo de
+        1872 foi o único levantamento nacional a registrar pessoas escravizadas no país todo: eram <strong>1.510.806
+        pessoas</strong>, cerca de 15% da população contada. O que um questionário escolhe perguntar nunca é neutro: as
+        categorias mostram o que a sociedade da época achava central classificar.
       </p>
 
       <aside class="box box--historia" aria-labelledby="linha-tempo-titulo">
         <p class="box__selo">Linha do tempo</p>
         <h4 id="linha-tempo-titulo">Os censos do Brasil em marcos históricos</h4>
         <ol class="linha-do-tempo">
-          <li><strong>1872:</strong> Primeiro Censo nacional, no Império: 9.930.478 habitantes contados (cerca de 10,1 milhões juntando as estimativas das paróquias).</li>
-          <li><strong>1880:</strong> Estava previsto para fechar o ciclo de dez anos, mas acabou não acontecendo por impasses políticos e administrativos.</li>
-          <li><strong>1890 e 1900:</strong> Levantamentos já na República, marcados por muitas dificuldades de organização e coleta.</li>
-          <li><strong>1910:</strong> Novo censo cancelado antes mesmo das equipes irem a campo.</li>
-          <li><strong>1920:</strong> Censo geral que tentou recompor os dados demográficos depois do intervalo das décadas anteriores.</li>
-          <li><strong>1930:</strong> Marcado para setembro, foi interrompido pela Revolução de 1930.</li>
-          <li><strong>1936–1938:</strong> Em 1936 nasce o Instituto Nacional de Estatística (INE), rebatizado em 1938 como IBGE, juntando estatística e geografia num mesmo órgão.</li>
-          <li><strong>1940:</strong> Primeiro Censo feito pelo IBGE: 41.236.315 habitantes. Marca o início da fase moderna das contagens, com ajuda técnica do demógrafo italiano Giorgio Mortara.</li>
-          <li><strong>1950:</strong> 51.944.397 habitantes. O país já tinha passado de 50 milhões, e a população só aumentava.</li>
-          <li><strong>1960:</strong> Cerca de 70 milhões de habitantes.</li>
-          <li><strong>1970:</strong> 93.139.037 habitantes.</li>
-          <li><strong>1980:</strong> 119.002.706 habitantes. É a base da pirâmide de 1980 desta revista.</li>
-          <li><strong>1991:</strong> 146.825.475 habitantes.</li>
-          <li><strong>2000:</strong> 169.799.170 habitantes.</li>
-          <li><strong>2010:</strong> 190.755.799 habitantes. Foi a menor taxa de crescimento da série até ali: perto de 1,17% ao ano.</li>
-          <li><strong>2022:</strong> Censo mais recente: 203.080.756 habitantes. Adiado pela pandemia de covid-19 e falta de orçamento, teve a coleta iniciada em 1º de agosto.</li>
+          <li><strong>1872:</strong> Primeiro Censo nacional, no Império: 9.930.478 habitantes contados (perto de 10,1 milhões juntando as estimativas das 32 paróquias).</li>
+          <li><strong>1880:</strong> Estava previsto para fechar o ciclo de dez anos, mas não aconteceu.</li>
+          <li><strong>1890 e 1900:</strong> Primeiros levantamentos na República, cheios de falhas de coleta e organização.</li>
+          <li><strong>1910:</strong> Cancelado antes mesmo de a equipe sair a campo.</li>
+          <li><strong>1920:</strong> Censo geral que recompôs a série depois do longo intervalo.</li>
+          <li><strong>1930:</strong> Marcado para setembro, acabou interrompido pela Revolução de 1930.</li>
+          <li><strong>1936–1938:</strong> Em 1936 nasce o Instituto Nacional de Estatística (INE), rebatizado como IBGE em 1938, juntando estatística e geografia no mesmo órgão.</li>
+          <li><strong>1940:</strong> Primeiro Censo feito pelo IBGE (41.236.315 habitantes), com coordenação técnica do demógrafo Giorgio Mortara.</li>
+          <li><strong>1950–1980:</strong> Crescimento rápido: 51,9 milhões (1950), cerca de 70 milhões (1960), 93,1 milhões (1970) e 119.002.706 (1980).</li>
+          <li><strong>1991–2010:</strong> 146,8 milhões (1991), 169,8 milhões (2000) e 190.755.799 (2010), já perdendo ritmo.</li>
+          <li><strong>2022:</strong> 203.080.756 habitantes. Adiado pela pandemia de covid-19 e falta de verba, começou a coleta em 1º de agosto.</li>
         </ol>
-        <br>
-        <p>Entre 1872 e 2022, a população brasileira passou de menos de 10 milhões para mais de 203 milhões: cresceu mais de 20 vezes.</p>
         <p class="box__nota">Fonte: IBGE (ver Referências).</p>
       </aside>
 
       <h3>Como se conta um país inteiro hoje</h3>
 
       <p>
-        Mesmo que os formulários de papel tenham dado espaço para tablets conectados, a base do Censo continua a mesma
-        de 1872: o recenseador visita <em>todos</em> os domicílios do país, desde as capitais até comunidades ribeirinhas
-        onde só se chega de barco. É essa cobertura completa que separa um <strong>censo</strong> de uma
-        <strong>pesquisa por amostra</strong>, que entrevista apenas uma parte representativa da população para estimar
-        como está o todo.
+        Os cadernos de papel deram lugar a tablets com GPS, mas a ideia continua igual à de 1872: visitar
+        <em>todos</em> os domicílios do país. É essa cobertura completa que separa um <strong>censo</strong> de uma
+        <strong>pesquisa por amostra</strong>, onde só uma parte calculada da população responde às perguntas para
+        estimar o todo.
       </p>
 
       <p>
-        Uma comparação simples ajuda a entender essa diferença de método. Para saber se uma panela de sopa está boa de
-        sal, não precisa tomar a panela inteira: basta mexer bem e provar uma colher. Essa é a ideia da
-        <strong>amostra</strong>. O censo seria checar a panela toda, colher por colher. Como o custo é muito maior, o
-        IBGE faz o Censo de dez em dez anos e realiza, nos intervalos entre um e outro, pesquisas por amostra contínuas
-        como a PNAD Contínua, que vamos ver na próxima reportagem.
+        Para entender a diferença sem complicar: para saber se uma panela de sopa está boa de sal, você mexe bem e prova
+        uma colherada (isso é trabalhar por amostra). O censo seria conferir a panela toda. Como bater em dezenas de
+        milhões de portas custa caro e leva muita gente, o censo acontece de dez em dez anos, enquanto pesquisas
+        contínuas como a PNAD cobrem os anos do meio.
       </p>
 
       <p>
-        Em 2022, a maioria das casas responderam ao questionário básico, enquanto cerca de 11% dos domicílios preencheram
-        o questionário da amostra, bem mais detalhado, com 77 quesitos. Logo nas primeiras divulgações já apareceu uma
-        mudança clara: a média de moradores por domicílio caiu de 3,31 pessoas, em 2010, para 2,79 em 2022. Famílias
-        menores explicam por que o número de casas continua crescendo num ritmo mais rápido do que a própria população. E
-        todas as respostas individuais têm proteção por lei, sendo divulgados só os resultados somados.
-      </p>
-
-      <p>
-        No fim da apuração, o Brasil somava <strong>203.080.756 habitantes</strong> em agosto de 2022. Desde 2010, a
-        população cresceu 6,5%, o equivalente a uma taxa média de 0,52% ao ano, o ritmo mais baixo desde 1872. O
-        resultado trouxe também uma surpresa grande: projeções anteriores do próprio IBGE estimavam 213,3 milhões de
-        habitantes em 2021, cerca de dez milhões acima do que foi contado na rua. Essa diferença mostra que, por mais
-        ajustados que sejam os modelos matemáticos, nada substitui a conferência direta de porta em porta.
+        Em 2022, a maior parte das casas respondeu ao questionário básico, e cerca de 11% preencheram o questionário da
+        amostra, mais completo, com 77 perguntas. A média de moradores por casa caiu de 3,31 pessoas (em 2010) para
+        2,79 (em 2022): famílias menores explicam por que o número de casas cresce mais rápido do que a própria
+        população. E o total final (<strong>203.080.756 habitantes</strong>, alta média de só 0,52% ao ano desde 2010)
+        ficou quase dez milhões abaixo do que projeções antigas esperavam, provando que nenhum cálculo de escritório
+        substitui ir de porta em porta.
       </p>
 
       <h3>A pirâmide etária e a mudança para o barril</h3>
 
       <p>
-        O conceito que dá título a esta edição fica fácil de enxergar com um exercício de ordenação. Imagine organizar
-        toda a população em filas separadas por faixas de idade (de 0 a 4 anos, de 5 a 9, de 10 a 14, e assim por
-        diante até os grupos mais velhos). Se cada fila for desenhada como uma barra horizontal proporcional ao número de
-        pessoas daquela idade, empilhando os mais novos na base, os mais velhos no topo e dividindo homens na esquerda e
-        mulheres na direita, temos uma <strong>pirâmide etária</strong>.
+        Para enxergar a idade de um país inteiro, a demografia empilha barras deitadas por faixa de idade (0 a 4 anos,
+        5 a 9, e assim vai), com os mais novos embaixo, os mais velhos em cima, homens na esquerda e mulheres na direita.
+        Por muito tempo, o Brasil teve uma <strong>pirâmide clássica</strong> de base larga e topo fino, porque nascia
+        muita criança (mais de seis filhos por mulher no começo dos anos 1960) e menos gente chegava até idades
+        avançadas.
       </p>
 
       <p>
-        Durante décadas, o Brasil teve uma pirâmide clássica: base bem larga e topo fino. Dois motivos explicavam esse
-        perfil. Primeiro, a fecundidade alta, já que no começo dos anos 1960 a média passava de seis filhos por mulher.
-        Segundo, a mortalidade precoce em várias idades, que diminuía bastante o grupo que conseguia chegar nos degraus
-        de cima.
+        Em poucas gerações esse desenho virou. A taxa de fecundidade caiu de 2,32 filhos por mulher em 2000 para 1,75 em
+        2010 e chegou a <strong>1,57 em 2023</strong>, bem abaixo do nível de reposição de 2,1. Em 2022 nasceram
+        2.542.298 bebês, menor marca desde 1977, enquanto a esperança de vida ao nascer subiu de 71,1 anos (2000) para
+        76,4 anos (2023). Com menos crianças na base e mais adultos e idosos no meio e no topo, a pirâmide passou a
+        lembrar um barril.
       </p>
 
       <p>
-        Esse equilíbrio mudou em poucas gerações. A taxa de fecundidade total caiu de 2,32 filhos por mulher em 2000
-        para 1,75 em 2010 e chegou a <strong>1,57 em 2023</strong>, bem abaixo da taxa de reposição de 2,1 filhos por
-        mulher (desconsiderando migrações). O total de nascimentos seguiu o mesmo caminho: em 2022 foram registrados
-        2.542.298 bebês, o menor número desde 1977 e 11,4% abaixo da média observada entre 2010 e 2019. Ao mesmo tempo,
-        a esperança de vida ao nascer subiu de 71,1 anos em 2000 para 76,4 anos em 2023. Com menos nascimentos na base e
-        mais gente chegando até idades avançadas, o meio do gráfico se alarga e o desenho começa a lembrar um barril.
-      </p>
-
-      <p>
-        O Censo 2022 registrou essa virada em números bem fortes. Pela primeira vez, crianças e adolescentes de 0 a 14
-        anos ficaram abaixo de um quinto da população: 19,8%, frente a 38,2% em 1980. Já o grupo com 65 anos ou mais
-        subiu de 7,4% em 2010 para 10,9% em 2022, somando 22.169.101 idosos (um crescimento de 57,4% em doze anos). Por
-        causa disso, a <strong>idade mediana</strong> do brasileiro passou de 29 para 35 anos: colocando todos os mais
-        de 203 milhões de habitantes em fila por ordem crescente de idade, quem fica bem no meio da fila tem 35 anos.
+        No Censo 2022, pela primeira vez, crianças de 0 a 14 anos ficaram abaixo de um quinto dos brasileiros
+        (<strong>19,8%</strong>, contra 38,2% em 1980). Já o grupo com 65 anos ou mais passou de 7,4% (2010) para
+        <strong>10,9%</strong> (22.169.101 idosos, crescimento de 57,4% em doze anos), subindo a <strong>idade
+        mediana</strong> do país de 29 para 35 anos.
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
+        <p class="box__selo">Na ponta do lápis</p>
         <h4>O índice de envelhecimento</h4>
         <p>
-          Para resumir essa mudança, a demografia usa uma razão bem direta: quantas pessoas com 65 anos ou mais existem
-          para cada grupo de 100 crianças de 0 a 14 anos? Esse é o <strong>índice de envelhecimento</strong>. Em 2010, o
-          indicador do país estava em 30,7 (cerca de 31 idosos para cada 100 crianças). Em 2022, pulou para
-          <strong>55,2</strong>. Mantendo esse ritmo, o país caminha para um momento onde o número de idosos vai passar
-          o de crianças.
+          Quantas pessoas com 65 anos ou mais existem para cada 100 crianças de 0 a 14 anos? Essa conta dá o
+          <strong>índice de envelhecimento</strong>. Em 2010 estava em 30,7; em 2022 subiu para <strong>55,2</strong>.
+          Pelas projeções do IBGE (revisão de 2024), a população brasileira deve chegar ao pico em <strong>2041</strong>
+          (perto de 220,4 milhões) e começar a cair a partir de <strong>2042</strong>, podendo alcançar 83,9 anos de
+          esperança de vida até 2070.
         </p>
       </aside>
 
       <p>
-        Esse processo não é um problema em si, mas uma conquista que veio junto com vacinação, saneamento, acesso médico
-        e segurança alimentar. Só que uma sociedade que vive mais exige ajustes nas políticas públicas: menor procura
-        relativa por creches e maternidades, e maior necessidade de hospitais, previdência sustentável, transporte
-        acessível e redes de cuidado. Pelas projeções do IBGE (revisão de 2024), a população total deve parar de crescer
-        por volta de 2041, e a esperança de vida ao nascer pode chegar a 83,9 anos em 2070.
+        Essa mudança também não anda no mesmo ritmo pelo mapa do Brasil. Olhando para o nosso próprio estado, o Rio
+        Grande do Norte somou 3.302.729 habitantes no Censo 2022, com idade mediana de <strong>34 anos</strong> e índice
+        de envelhecimento de <strong>53,05</strong> (o maior do Nordeste naquele censo). Em Natal, que contou 751.300
+        moradores, a idade mediana já chegou a <strong>36 anos</strong>, acima da média estadual.
       </p>
 
       <p>
-        A análise geográfica traz um ponto decisivo para essa conta, porque o envelhecimento avança em ritmos diferentes
-        pelo território. No Censo 2022, Sudeste e Sul já tinham cerca de 12% da população com 65 anos ou mais, enquanto
-        o Norte mostrava idade mediana de 29 anos, chegando a apenas 26 anos em Roraima contra os 38 anos do Rio Grande
-        do Sul. Dentro do mesmo país convivem momentos bem diferentes dessa transição.
+        Quando comparamos os dois extremos do país, a distância fica ainda maior: em Roraima, a idade mediana em 2022
+        era de 26 anos, enquanto no Rio Grande do Sul chegava a 38 anos.
       </p>
 
       <table class="tabela-dados">
@@ -493,7 +408,7 @@
         <tbody>
           <tr><th scope="row">Idade mediana</th><td>26 anos</td><td>38 anos</td></tr>
           <tr><th scope="row">Crianças de 0 a 14 anos</th><td>29,2%</td><td>17,5%</td></tr>
-          <tr><th scope="row">Índice de envelhecimento (idosos de 65+ para cada 100 crianças)</th><td>17,4</td><td>80,4</td></tr>
+          <tr><th scope="row">Índice de envelhecimento (65+ por 100 crianças de 0 a 14)</th><td>17,4</td><td>80,4</td></tr>
         </tbody>
       </table>
 
@@ -511,14 +426,13 @@
         </tbody>
       </table>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 1 =================== -->
       <section class="ferramenta" id="ferramenta-piramide" aria-labelledby="ferr-pir-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 1</p>
           <h3 id="ferr-pir-titulo">A pirâmide ao longo do tempo</h3>
           <p id="pir-ajuda">
-            Mexa no controle para alternar entre 1950, 1980, 2000, 2022 e a projeção para 2040, ou selecione “Tocar
-            animação” para acompanhar a mudança contínua das idades. À esquerda ficam os homens; à direita, as mulheres.
+            Mexa no controle para trocar entre 1950, 1980, 2000, 2022 e a projeção para 2040, ou clique em “Tocar
+            animação” para ver as idades mudarem na tela. Na esquerda ficam os homens; na direita, as mulheres.
           </p>
         </header>
 
@@ -534,10 +448,9 @@
             <desc id="pir-svg-desc">Barras horizontais por faixa etária, com homens à esquerda e mulheres à direita. A silhueta varia conforme o ano escolhido.</desc>
           </svg>
           <figcaption>
-            Fontes: IBGE, pelos Censos Demográficos de 1950, 1980 e 2000 (Anuário Estatístico do Brasil 2024), Censo 2022
-            e Projeções da População (revisão 2024). As barras de cinco em cinco anos têm caráter didático aproximado:
-            como algumas séries antigas juntam faixas de dez anos, esses intervalos foram divididos para manter a escala
-            igual. O ano de 2040 é uma projeção de tendência, não uma contagem censitária.
+            Fontes: IBGE, Censos Demográficos de 1950, 1980 e 2000 (Anuário Estatístico do Brasil 2024), Censo 2022 e
+            Projeções da População (revisão 2024). Nas séries antigas publicadas de dez em dez anos, as faixas de cinco
+            em cinco anos foram divididas de forma didática; 2040 é projeção.
           </figcaption>
         </figure>
 
@@ -550,17 +463,16 @@
           </dl>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Como referência do texto: em 1980, 38,2% da população tinha até 14 anos; em 2022, essa fatia caiu para 19,8%.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Em 1980, 38,2% da população tinha até 14 anos; em 2022, essa fatia caiu para 19,8%.</p></noscript>
       </section>
 
-      <!-- =================== EXTRA: ONDE VOCÊ ESTÁ NA PIRÂMIDE? =================== -->
       <section class="ferramenta" id="ferramenta-posicao" aria-labelledby="ferr-pos-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa extra</p>
           <h3 id="ferr-pos-titulo">Onde você está na pirâmide?</h3>
           <p id="pos-ajuda">
-            Digite a sua idade (ou a de alguém da sua família) e veja em que ponto da fila de idades do Brasil ela fica.
-            Os números são aproximados, calculados a partir da pirâmide desta reportagem.
+            Digite a sua idade (ou a de alguém da família) para ver em que ponto da fila de idades do Brasil ela fica. Os
+            números são aproximados, calculados em cima das faixas de 2022.
           </p>
         </header>
 
@@ -580,199 +492,155 @@
           <p id="pos-texto">Digite uma idade para ver o resultado.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Sem JavaScript, use a pirâmide acima: a idade mediana do Brasil em 2022 era de 35 anos, ou seja, metade dos brasileiros era mais nova e metade mais velha que isso.</p></noscript>
+        <noscript><p class="aviso-noscript">Sem JavaScript, use a referência do Censo 2022: a idade mediana do país era de 35 anos.</p></noscript>
       </section>
 
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
-        <h4>Por que a pirâmide etária interessa além da Matemática</h4>
+        <p class="box__selo">Olho na história</p>
+        <h4>Por que a pirâmide interessa além da Matemática</h4>
         <p>
-          O desenho da população acaba resumindo eventos históricos sem precisar de texto. Um recuo forte em uma faixa
-          costuma mostrar guerras, epidemias ou crises econômicas que diminuíram os nascimentos naquele tempo. Já uma
-          geração muito numerosa avança pelo gráfico como uma onda contínua: primeiro pressiona maternidades e escolas,
-          depois o mercado de trabalho e, décadas na frente, o sistema previdenciário. Comparar pirâmides de cidades ou
-          países diferentes é ler duas histórias sociais lado a lado.
+          O formato das barras costuma guardar marcas de guerras, epidemias ou crises econômicas que derrubaram os
+          nascimentos num período. Já uma geração grande atravessa o gráfico como uma onda: primeiro pede escolas,
+          depois pressiona o mercado de trabalho e, décadas lá na frente, pesa na previdência e na saúde pública.
         </p>
-      </aside>
-
-      <aside class="box box--resumo" aria-labelledby="resumo1-titulo">
-        <p class="box__selo">Para guardar</p>
-        <h4 id="resumo1-titulo">Em uma frase</h4>
-        <p>O Brasil faz censos nacionais desde 1872, e a pirâmide etária mostra um país com menos nascimentos, maior longevidade e transição gradual para o formato de barril.</p>
-        <p class="desafio"><strong>Exercício sugerido:</strong> compare quantos irmãos teve a pessoa mais velha da sua família com o tamanho da geração atual. A diferença mostra, dentro de casa, a mudança registrada pelos censos.</p>
       </aside>
     </article>
 
-    <!-- =====================================================================
-         BLOCO 5B — CRÔNICA (texto literário narrativo)
-         ===================================================================== -->
     <article class="cronica" id="cronica" aria-labelledby="cronica-titulo">
       <p class="genero-etiqueta">Crônica · Ficção · <span class="tempo-leitura">leitura de cerca de 3 min</span></p>
-      <h2 id="cronica-titulo">O pote de feijão bate à porta</h2>
+      <h2 id="cronica-titulo">O portão azul no fim da rua</h2>
       <p class="linha-fina">
-        Uma tarde de agosto de 2022, uma recenseadora cansada, uma menina atenta e um senhor que nunca soube ao certo
-        o ano em que nasceu. (Narrativa fictícia inspirada no trabalho de campo de quem percorreu o país durante o
-        Censo.)
+        Uma tarde de agosto de 2022, uma recenseadora com pouca bateria no aparelho, uma menina curiosa e um senhor sem
+        certeza da própria idade. (Narrativa fictícia inspirada na rotina de campo.)
       </p>
 
       <p>
-        Passava das quatro da tarde quando Marta parou diante do portão azul, na última rua do bairro. Já havia batido
-        em trinta e duas portas desde cedo. Em três, ninguém atendeu; em outra, o cachorro encerrou a conversa antes
-        do cumprimento. Ela ajeitou o colete, conferiu a carga do tablet (que só dava para mais uma ou duas casas) e
-        bateu palmas, como se faz nas ruas onde campainha ainda é novidade de bairro central.
+        Passava das quatro da tarde quando Marta parou na frente de um portão azul descascado, já no trecho sem calçada
+        da rua. Desde cedo tinha batido em trinta e duas casas. Em três não tinha ninguém; noutra, um cachorro resolveu
+        a conversa pelo vão da grade antes do boa-tarde. Ela olhou a bateria do aparelho de coleta (marcava 14%) e bateu
+        palmas.
       </p>
 
       <p>
-        Quem apareceu foi uma menina de uns nove anos, de chinelos e cabelo preso com um elástico simples. Antes de
-        falar, examinou o crachá com a seriedade de uma fiscal.
+        Quem abriu uma fresta foi uma menina de uns nove anos, de chinelos e cabelo preso de qualquer jeito. Olhou para o
+        colete e para o crachá antes de falar.
       </p>
 
       <p>— A senhora é do IBGE?</p>
       <p>— Sou. Vim contar quem mora aqui.</p>
-      <p>— Contar? Isso eu sei de cabeça: cinco. Eu, o vovô, a mamãe, o Tico e a Mimi.</p>
-      <p>— E quem são o Tico e a Mimi?</p>
-      <p>— Gato e gata.</p>
+      <p>— Contar? Isso eu já sei de cabeça: cinco. Eu, o vovô, a mamãe, o Tico e a Mimi.</p>
+      <p>— Quem são o Tico e a Mimi?</p>
+      <p>— Gato e gata. E comem mais do que eu.</p>
+
       <p>
-        Marta sorriu e explicou que animais de estimação não entram na conta, mas anotou o nome da menina, Lia, e
-        registrou que a mãe estava no trabalho, deixando a casa aos cuidados do avô.
+        Marta riu e explicou que bicho de estimação ficava de fora, mas anotou o nome da menina, Lia, e registrou que a
+        mãe estava trabalhando fora e deixava a casa com o avô.
       </p>
 
       <p>
-        Seu Alcides veio da varanda devagar, com camisa arrumada de domingo, como quem se prepara para receber visita
-        importante. Sentou-se, pousou o chapéu sobre o joelho e esperou a primeira pergunta. O nome respondeu logo.
-        Na idade, porém, coçou a cabeça.
+        Seu Alcides saiu da varanda devagar, com camisa abotoada até em cima como quem recebe visita formal, sentou-se na
+        cadeira de fio da calçada e respondeu logo ao nome completo. Quando chegou a pergunta do nascimento, porém,
+        coçou o queixo.
       </p>
 
       <p>
-        — Dizem que nasci em 1941. Mas o cartório pegou fogo, e minha mãe jurava que foi no ano da seca grande, que
-        acho que foi em 39. Então eu tenho oitenta e um? Oitenta e três?
+        — No meu documento botaram 1941. Mas o cartório antigo pegou fogo, e minha finada mãe jurava que eu nasci no ano
+        da seca braba, que foi em 39. Agora eu tenho oitenta e um ou oitenta e três?
       </p>
 
       <p>
-        Marta explicou que, quando não há certeza documental, anota-se a data mais provável; o essencial era ele não
-        ficar de fora. Lia, que já se sentara no degrau da entrada, fez a pergunta que acompanha quase toda entrevista:
+        Marta explicou que, quando falta certidão original, vale a data do documento para não deixar ninguém de fora.
+        Lia, sentada no batente da porta, quis saber logo o que quase todo mundo pergunta:
       </p>
 
-      <p>— Mas pra que serve saber se o vovô tem oitenta e um ou oitenta e três?</p>
+      <p>— Mas faz diferença pro governo saber se meu avô tem oitenta e um ou oitenta e três?</p>
 
       <p>
-        Marta pensou na cozinha da escola, no pote de feijão e em tudo o que costumava dizer nessas tardes antes de
-        responder com calma:
-      </p>
-
-      <p>
-        — Imagina que o Brasil é um pote enorme de feijão, e alguém precisa saber quantos grãos tem dentro e a idade
-        de cada um para decidir quantos postos de saúde, escolas e ônibus o país vai precisar. O seu avô é um desses
-        grãos. Quando ele entra na conta, vira um tracinho num desenho que mostra o Brasil por idades.
-      </p>
-
-      <p>— Então o vovô é um pedacinho da pirâmide?</p>
-      <p>— É um dos degraus lá de cima.</p>
-
-      <p>
-        Seu Alcides soltou uma risada breve, vinda de longe.
+        — Na idade de uma pessoa só não muda muito — respondeu Marta, procurando um jeito simples. — Mas quando junta os
+        dados da rua inteira, do bairro e da cidade, dá para ver se tem mais criança precisando de escola ou mais idoso
+        precisando de posto de saúde e remédio aqui perto.
       </p>
 
       <p>
-        — Lá em cima? Nunca estive no topo de nada, dona. Nem de escada.
-      </p>
-
-      <p>— Hoje está — disse Marta. — E faz diferença na conta.</p>
-
-      <p>
-        Concluídas as perguntas, ela tocou na tela e o tablet emitiu um sinal discreto. Lia observou o aparelho com
-        curiosidade desconfiada.
-      </p>
-
-      <p>— E agora? Ele virou número?</p>
-
-      <p>
-        — Virou no sistema. Aqui no portão, continua sendo o seu avô.
+        Seu Alcides ajeitou o chapéu no joelho e balançou a cabeça devagar, sem tirar os olhos da tela que Marta segurava.
       </p>
 
       <p>
-        Marta atravessou o portão azul levando um domicílio a menos para fechar o dia e uma certeza que nenhuma tabela
-        estatística guarda: por trás de cada um dos mais de duzentos milhões de registros há um nome, um chapéu
-        apoiado no joelho e um cartório antigo que pegou fogo. Naquela tarde, nenhum dos moradores dali ficou sem
-        ser contado.
+        — Pois aqui na rua o que mais tem agora é gente antiga igual a mim. Menino novo mesmo só vejo na hora da saída
+        do colégio lá na avenida.
       </p>
 
-  </article>
-  <!-- =====================================================================
-         BLOCO 6 — REPORTAGEM 2: MÉDIA × MEDIANA
-         ===================================================================== -->
-    <article class="reportagem" id="reportagem-media" aria-labelledby="rep2-titulo">
+      <p>
+        Marta fechou o questionário e deu o comando de salvar. O aparelho deu um bipe seco de confirmação. Lia espichou o
+        pescoço para olhar a tela cinza, meio desapontada porque o avô não tinha virado problema estatístico nenhum, só
+        mais uma ficha salva antes de a bateria acabar.
+      </p>
+
+      <p>
+        Despediu-se dos dois, puxou o portão azul até encostar a tramela de ferro e seguiu para a casa da esquina
+        enquanto o sol ainda batia forte na rua sem sombra.
+      </p>
+    </article>
+
+<article class="reportagem" id="reportagem-media" aria-labelledby="rep2-titulo">
       <p class="genero-etiqueta">Reportagem · Matemática do cotidiano · <span class="tempo-leitura">leitura de cerca de 10 min</span></p>
       <h2 id="rep2-titulo">O bilionário que entrou na sala</h2>
       <p class="linha-fina">
         “A renda média do brasileiro subiu.” A manchete até parece boa, mas muitas vezes esconde mais do que explica.
-        Entenda por que uma única renda fora da curva puxa a média de todo mundo e como a mediana segura o retrato de
-        quem está no meio da fila.
+        Veja por que um único valor muito alto puxa a média de todo mundo e como a mediana segura o retrato de quem está
+        no meio da fila.
       </p>
-
-      <aside class="box box--objetivos" aria-labelledby="obj2-titulo">
-        <p class="box__selo">Nesta reportagem você vai aprender</p>
-        <h4 id="obj2-titulo" class="so-leitor">Objetivos de leitura</h4>
-        <ul>
-          <li>a diferença entre média, mediana e moda com exemplos simples;</li>
-          <li>por que valores muito altos ou muito baixos distorcem a média sem mexer quase nada na mediana;</li>
-          <li>o que mostram os dados recentes de renda no Brasil (IBGE);</li>
-          <li>quando faz mais sentido usar cada medida.</li>
-        </ul>
-      </aside>
 
       <h3>A festa das 90 balas</h3>
 
       <p>
-        Pense numa festinha de criança com dez meninos na frente de uma tigela de balas. Um deles se adianta, enche a
-        mão e pega 90 balas de uma vez; os outros nove ficam com apenas uma bala cada um. No fim da tarde, alguém
-        pergunta quantas balas, em média, cada criança ganhou.
+        Pense numa festinha infantil com dez crianças na frente de uma tigela de balas. Uma delas se adianta, enche as
+        mãos e pega 90 balas de uma vez; as outras nove ficam com só uma bala cada. No fim da tarde, alguém pergunta
+        quantas balas, em média, cada criança ganhou.
       </p>
 
       <p>
-        A conta é rápida: foram distribuídas 90 + 9 = 99 balas ao todo. Dividindo por 10 crianças, dá
-        <strong>9,9 balas</strong>. Dizer que “em média, cada criança ficou com quase 10 balas” está matematicamente
-        certo, mas <em>engana bastante</em> sobre o que aconteceu de verdade ali. Quem só escutasse esse número ia achar
-        que todo mundo saiu cheio de doce, sendo que, na prática, nove em cada dez crianças receberam só uma bala.
+        A conta é rápida: ao todo foram 90 + 9 = 99 balas. Dividindo por 10 crianças, dá <strong>9,9 balas</strong>. Dizer
+        que “em média, cada criança ficou com quase 10 balas” está certo na matemática, mas <em>engana bastante</em> sobre
+        o que aconteceu ali. Quem escuta só esse número acha que todo mundo saiu cheio de doce, quando nove em cada dez
+        crianças saíram com uma bala só.
       </p>
 
       <h3>Duas maneiras de localizar o “centro”</h3>
 
       <p>
-        A estatística tem jeitos diferentes de achar qual é o valor “típico” de um grupo. Mesmo que muita gente trate
-        como se fossem a mesma coisa, média e mediana respondem a perguntas bem diferentes.
+        A estatística tem jeitos diferentes de resumir um conjunto de valores. Mesmo que muita gente trate como se
+        fossem a mesma coisa, média e mediana respondem a perguntas bem diferentes.
       </p>
 
       <p>
-        A <strong>média</strong> imagina uma divisão igual para todo mundo: você soma tudo o que existe no grupo e
-        divide pela quantidade de pessoas. No exemplo das balas, a pergunta que ela responde é: “se todo mundo recebesse
-        partes iguais, quantas balas ia dar para cada criança?”.
+        Na <strong>média</strong>, a gente soma tudo o que tem no grupo e divide pela quantidade de pessoas. No exemplo
+        das balas, a pergunta que ela responde é: “se todo mundo recebesse partes iguais, quantas balas ia dar para cada
+        um?”.
       </p>
 
       <p>
-        Já a <strong>mediana</strong> vai por outro caminho: você coloca todos os valores em ordem, do menor para o
-        maior, e olha quem ficou bem no meio da fila. Quando o grupo tem quantidade par de pessoas, fazemos a média dos
-        dois números centrais. Na festa das balas, a fila em ordem seria: 1, 1, 1, 1, 1, 1, 1, 1, 1 e 90. Os dois
-        valores do meio são 1, então a mediana é <strong>1 bala</strong>. Enquanto a média joga para 9,9, a mediana
-        mostra certinho a situação da maioria do grupo.
+        Já a <strong>mediana</strong> segue outro caminho: você coloca os valores em ordem, do menor para o maior, e
+        olha quem ficou bem no meio da fila (se a quantidade for par, tira a média dos dois números do meio). Na festa
+        das balas, a fila em ordem fica: 1, 1, 1, 1, 1, 1, 1, 1, 1 e 90. Os dois valores do centro são 1, então a mediana é
+        <strong>1 bala</strong>, bem mais próxima do que quase todo mundo recebeu ali.
       </p>
 
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
+        <p class="box__selo">Terceira medida</p>
         <h4>O papel da “moda”</h4>
         <p>
-          Existe ainda uma terceira medida conhecida como <strong>moda</strong>, que é simplesmente o valor que mais se
-          repete numa lista. Na festa das balas, a moda também é 1 bala, porque aparece nove vezes. No dia a dia, a
-          gente usa a lógica da moda sempre que procura o padrão mais comum (como o número de tênis que mais sai numa
-          loja).
+          Tem ainda a <strong>moda</strong>, que é simplesmente o valor que mais aparece numa lista. Na festa das balas,
+          a moda também é 1 bala, porque aparece nove vezes. É a mesma lógica que uma loja usa quando quer saber qual
+          número de tênis sai mais no estoque.
         </p>
       </aside>
 
       <h3>A sala dos dez trabalhadores e o visitante atípico</h3>
 
       <p>
-        Vamos trazer esse raciocínio para o salário. Imagine uma sala com dez trabalhadores onde a renda mensal de cada
-        um, já organizada do menor para o maior, usa valores arredondados só para facilitar a conta:
+        Trazendo essa conta para o salário, imagine uma sala com dez trabalhadores com rendas mensais arredondadas para
+        facilitar, já organizadas da menor para a maior:
       </p>
 
       <table class="tabela-sala">
@@ -799,47 +667,43 @@
       </table>
 
       <p>
-        Somando os dez salários dá R$ 23.000; dividido por 10, resulta numa <strong>média de R$ 2.300</strong>. A
-        mediana, tirada entre a 5ª pessoa (R$ 2.200) e a 6ª pessoa (R$ 2.400), também dá <strong>R$ 2.300</strong>. Em
-        grupos mais equilibrados e parecidos entre si, média e mediana acabam batendo.
+        Somando os dez salários dá R$ 23.000; dividindo por 10, a <strong>média fica em R$ 2.300</strong>. A mediana, entre
+        a 5ª (R$ 2.200) e a 6ª pessoa (R$ 2.400), também dá <strong>R$ 2.300</strong>. Quando os valores estão perto uns
+        dos outros, média e mediana costumam bater.
       </p>
 
       <p>
-        Agora imagina que entra nessa sala uma décima primeira pessoa ganhando R$ 1.000.000 por mês (um número escolhido
-        para simplificar o exemplo, já que grandes fortunas costumam ser medidas em <em>patrimônio acumulado</em>, e não
-        em salário mensal). Nenhum dos dez trabalhadores ganhou aumento nenhum. Mesmo assim, a soma sobe para
-        R$ 1.023.000, puxando a nova <strong>média para R$ 93.000</strong> (mais de quarenta vezes maior que a
-        anterior). Se saísse uma notícia dizendo que “a renda média na sala é de R$ 93.000”, nenhum dos moradores
-        originais daquela sala iam se enxergar nesse valor.
+        Agora imagine que entra nessa sala uma décima primeira pessoa ganhando R$ 1.000.000 por mês (um exemplo simples,
+        já que grandes fortunas costumam ser medidas em patrimônio acumulado). Ninguém ganhou aumento. Mesmo assim, a soma
+        pula para R$ 1.023.000 e joga a <strong>média para R$ 93.000</strong> (mais de quarenta vezes acima do início). Se
+        saísse uma notícia falando que “a renda média naquela sala é R$ 93.000”, nenhum dos dez trabalhadores ia se
+        enxergar nesse número.
       </p>
 
       <p>
-        Com a mediana é bem diferente. Com 11 pessoas na sala, aparece uma posição exata bem no meio: a 6ª pessoa da
-        fila, que ganha <strong>R$ 2.400</strong>. Mudou só R$ 100. Isso acontece porque a mediana olha apenas para a
-        <em>ordem</em> da fila, e não para o tamanho gigante do número na ponta: tanto faz o visitante ganhar um milhão
-        ou um bilhão, ele continua indo para o último lugar da fila e deixa o meio quase sem mexer.
+        Com a mediana acontece o contrário. Com 11 pessoas na sala, o centro exato passa a ser a 6ª posição da fila, que
+        ganha <strong>R$ 2.400</strong> (subiu só R$ 100). Como a mediana olha só para a <em>ordem</em> da fila, tanto
+        faz o visitante ganhar um milhão ou um bilhão: ele vai para a última ponta e quase não mexe no meio.
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
-        <h4>Por que um valor extremo altera tanto a média</h4>
+        <p class="box__selo">Na ponta do lápis</p>
+        <h4>Por que um valor extremo desloca tanto a média</h4>
         <p>
-          A nova média segue a conta: (soma anterior + valor do visitante) ÷ (quantidade anterior + 1). Quando entra um
-          número muito fora do padrão do resto do grupo, ele passa a mandar na soma: (23.000 + 1.000.000) ÷ 11 = 93.000.
-          Na estatística, dizemos que a mediana é <em>robusta</em> (resistente) a <strong>valores atípicos</strong>
-          (<em>outliers</em>), enquanto a média é sensível demais a eles.
+          A nova média segue a conta: (soma anterior + valor do visitante) / (quantidade anterior + 1). Quando entra um
+          número muito fora do resto do grupo, ele passa a mandar na soma: (23.000 + 1.000.000) / 11 = 93.000. Na
+          estatística, a gente diz que a mediana resiste bem a <strong>valores atípicos</strong> (<em>outliers</em>),
+          enquanto a média muda muito rápido com eles.
         </p>
       </aside>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 2 =================== -->
       <section class="ferramenta" id="ferramenta-sala" aria-labelledby="ferr-sala-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 2</p>
           <h3 id="ferr-sala-titulo">Simule a entrada do visitante na sala</h3>
           <p id="sala-ajuda">
-            Digite quanto o décimo primeiro integrante ganha por mês (ou mexa no controle deslizante) e clique em “Deixar
-            entrar” para ver o que acontece com a média e a mediana. Depois clique em “Pedir para sair” para voltar ao
-            começo.
+            Digite quanto a décima primeira pessoa ganha por mês (ou mexa na barra) e clique em “Deixar entrar” para ver
+            o que acontece com a média e a mediana. Depois clique em “Pedir para sair” para voltar ao início.
           </p>
         </header>
 
@@ -870,184 +734,141 @@
           <p id="sala-texto">Apenas os dez trabalhadores estão na sala. Média e mediana coincidem.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. No exemplo acima, um visitante com renda de R$ 1.000.000 eleva a média para R$ 93.000, enquanto a mediana passa para R$ 2.400.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Um visitante com renda de R$ 1.000.000 eleva a média para R$ 93.000, enquanto a mediana vai para R$ 2.400.</p></noscript>
       </section>
 
       <h3>A realidade da renda no Brasil</h3>
 
       <p>
-        Esse mesmo efeito aparece bem claro nas pesquisas do país. Todo ano, pela PNAD Contínua, o IBGE mede quanto as
-        casas brasileiras ganham. Um dos números principais é o <strong>rendimento domiciliar per capita</strong> (que
-        vem do latim para “por cabeça”): soma-se tudo que os moradores da casa recebem no mês, contando salários,
-        aposentadorias e benefícios, e divide-se o total por <em>todo mundo</em> que mora ali, inclusive crianças sem
-        renda própria.
+        Esse mesmo efeito aparece bem claro nas pesquisas do IBGE. Todo ano, pela PNAD Contínua, o órgão mede o
+        <strong>rendimento domiciliar per capita</strong> (que vem do latim para “por cabeça”): soma tudo o que os
+        moradores da casa ganham no mês (salários, aposentadorias e benefícios) e divide por todo mundo que mora ali,
+        contando também as crianças.
       </p>
 
       <p>
-        Em 2024, essa renda média chegou a <strong>R$ 2.020 por mês por pessoa</strong>, o maior valor da série desde
-        2012. Mas quando a gente abre essa média por faixas de renda, aparece a distância enorme entre quem ganha menos
-        e quem está no topo: a metade mais pobre recebeu em média R$ 713 por mês; os 40% mais pobres ficaram com
-        R$ 601; os 10% mais ricos receberam R$ 8.034; e o 1% do topo chegou a R$ 21.767 por pessoa (36,2 vezes a média
-        dos 40% mais pobres, enquanto a conta entre os 10% do topo e os 40% da base deu 13,4 vezes).
+        Em 2024, essa média no Brasil chegou a <strong>R$ 2.020 por pessoa por mês</strong>, o maior valor da série desde
+        2012. Mas quando abrimos a conta por faixas aparece uma distância grande: a metade mais pobre recebia em média
+        R$ 713; os 40% mais pobres ficavam com R$ 601; os 10% mais ricos recebiam R$ 8.034; e o 1% do topo chegava a
+        R$ 21.767 por pessoa (36,2 vezes a média dos 40% da base, e 13,4 vezes comparando os 10% do topo com os 40% mais
+        pobres).
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
+        <p class="box__selo">Passo a passo</p>
         <h4>Decompondo a renda média nacional</h4>
         <p>
-          Como a média geral é R$ 2.020 e a média dos 50% mais pobres é R$ 713, a outra metade acaba puxando a conta.
-          Fazendo (2 × 2.020 − 713), a média da metade mais rica fica perto de R$ 3.327. Mesmo tendo arredondamentos dos
-          dados divulgados, essa conta rápida já mostra que a média de R$ 2.020 não descreve direito nenhuma das duas
+          Se a média geral é R$ 2.020 e os 50% mais pobres têm média de R$ 713, a outra metade precisa puxar a conta para
+          compensar. Fazendo (2 × 2.020 − 713), a média dos 50% de cima fica perto de R$ 3.327. Mesmo sem contar
+          pequenos arredondamentos da pesquisa, a conta já mostra que R$ 2.020 não descreve direito nenhuma das duas
           metades do país.
         </p>
       </aside>
 
       <blockquote class="citacao">
-        A média responde quanto caberia a cada pessoa numa divisão perfeitamente igual. A mediana responde como vive quem
-        está no meio da fila social. São perguntas diferentes, e as duas precisam ser feitas.
+        Quando a renda é muito concentrada, a média sobe puxada pelo topo, enquanto a mediana continua mostrando quanto
+        recebe quem está no meio da distribuição. Por isso vale olhar as duas medidas juntas.
       </blockquote>
 
-      <p>
-        Um cuidado importante de método: esses valores aí em cima comparam médias dentro de cada faixa de renda. A
-        mediana exata do país também pode ser calculada direto nos microdados públicos da PNAD Contínua que o IBGE
-        disponibiliza sem identificar ninguém, o que inclusive dá um ótimo exercício para quem se interessa por pesquisa
-        e iniciação científica.
-      </p>
-
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
-        <h4>Atualizações recentes e cuidados de comparação</h4>
+        <p class="box__selo">Cuidado de método</p>
+        <h4>Atualizações recentes e mudanças de faixa</h4>
         <p>
-          Em maio de 2026, o IBGE soltou os dados de 2025. Pelo noticiário econômico baseado na pesquisa, a renda per
-          capita dos 10% mais pobres foi de R$ 268 por mês; a dos 10% mais ricos foi a R$ 9.117; e a do 1% do topo
-          chegou a R$ 24.973. A distância entre os 10% mais ricos e os 40% mais pobres subiu para 13,8 vezes. Só vale
-          um alerta: não dá para comparar direto os R$ 601 de 2024 (que são dos 40% mais pobres) com os R$ 268 de 2025
-          (que pegam só os 10% mais pobres), porque são grupos diferentes. Além disso, o IBGE recalcula séries antigas
-          quando incorpora censos novos, então vale sempre anotar o ano e a edição da pesquisa.
+          Na divulgação referente a 2025 (publicada pelo IBGE em maio de 2026), reportagens econômicas apontaram renda
+          média de R$ 268 por mês nos 10% mais pobres, R$ 9.117 nos 10% mais ricos e R$ 24.973 no 1% do topo, com a razão
+          entre os 10% mais ricos e os 40% mais pobres subindo para 13,8 vezes. Só vale ficar atento: não dá para
+          comparar direto os R$ 601 de 2024 (faixa de 40%) com os R$ 268 de 2025 (faixa de 10%), porque são grupos
+          diferentes.
         </p>
       </aside>
 
       <h3>Quando usar a média e quando preferir a mediana</h3>
 
-      <p>Nenhuma das duas é melhor em tudo; cada uma funciona melhor dependendo do conjunto de números:</p>
+      <p>Nenhuma das duas serve sozinha para tudo; a escolha depende de como os dados estão espalhados:</p>
       <ul class="lista-simples">
         <li>
-          <strong>A média funciona bem</strong> quando os valores são parecidos e não tem ninguém muito fora da curva,
-          como a altura dos alunos de uma turma ou as notas de uma prova sem notas absurdas nas pontas.
+          <strong>A média funciona bem</strong> quando os números são parecidos e sem extremos fora da curva, como a
+          altura dos alunos de uma sala ou o tempo de um trajeto de ônibus todo dia.
         </li>
         <li>
-          <strong>A mediana é melhor</strong> quando existem valores muito distantes da maioria, que é justamente o que
-          acontece com salários, patrimônios, preços de casas ou tempo de espera em fila de hospital.
+          <strong>A mediana ajuda mais</strong> quando poucos valores muito altos ou muito baixos puxam o grupo, como
+          acontece com salário, patrimônio, preço de casa ou tempo de espera em fila de hospital.
         </li>
         <li>
-          <strong>Olhar as duas juntas dá o retrato mais honesto.</strong> Quando a média é muito maior que a mediana, já
-          dá para desconfiar que poucos valores bem altos estão puxando a conta para cima, o que é sinal clássico de
-          desigualdade.
+          <strong>Olhar as duas juntas</strong> mostra logo quando há concentração: sempre que a média dispara muito
+          acima da mediana, poucos valores lá no alto estão puxando a fila para cima.
         </li>
       </ul>
-
-      <p>
-        Sempre que você ler que “a renda média da cidade aumentou”, a pergunta imediata é saber como andou a mediana e o
-        pessoal das faixas menores no mesmo período.
-      </p>
-
-      <aside class="box box--resumo" aria-labelledby="resumo2-titulo">
-        <p class="box__selo">Para guardar</p>
-        <h4 id="resumo2-titulo">Em uma frase</h4>
-        <p>A média divide tudo por igual e sente muito o peso de extremos; a mediana mostra o meio da fila ordenada e retrata melhor a maioria quando há desigualdade.</p>
-        <p class="desafio"><strong>Exercício sugerido:</strong> anote sete preços comuns de almoço e acrescente um oitavo prato de R$ 300. Calcule média e mediana antes e depois para ver o estrago em cada uma.</p>
-      </aside>
     </article>
 
-    <!-- =====================================================================
-         BLOCO 7 — REPORTAGEM 3: ÍNDICE DE GINI E IDH
-         ===================================================================== -->
     <article class="reportagem" id="reportagem-indicadores" aria-labelledby="rep3-titulo">
       <p class="genero-etiqueta">Reportagem · Geografia e Indicadores sociais · <span class="tempo-leitura">leitura de cerca de 9 min</span></p>
       <h2 id="rep3-titulo">Um bolo, três notas</h2>
       <p class="linha-fina">
-        Muito falados na economia e na geografia, o Índice de Gini e o IDH costumam parecer fórmulas distantes. Olhando
-        eles como um bolo dividido e um boletim com três matérias, fica bem mais fácil entender o que mostram e o que
-        deixam escondido.
+        Muito citados em economia e geografia, o Índice de Gini e o IDH costumam parecer fórmulas distantes. Olhando os
+        dois como um bolo partido e um boletim com três notas, fica bem mais fácil entender o que mostram e o que deixam
+        de fora.
       </p>
-
-      <aside class="box box--objetivos" aria-labelledby="obj3-titulo">
-        <p class="box__selo">Nesta reportagem você vai aprender</p>
-        <h4 id="obj3-titulo" class="so-leitor">Objetivos de leitura</h4>
-        <ul>
-          <li>o que o Índice de Gini mede e o que fica de fora dessa conta;</li>
-          <li>como o IDH junta saúde, educação e renda numa nota só;</li>
-          <li>por que a média geométrica pesa mais quando uma área vai muito mal;</li>
-          <li>como o IDH dos municípios mostra diferenças grandes dentro do Brasil.</li>
-        </ul>
-      </aside>
 
       <h3>O Índice de Gini representado por um bolo</h3>
 
       <p>
-        Imagine uma comemoração com dez crianças e um bolo cortado em dez fatias iguais. Como todo mundo recebeu a
-        mesma porção, a divisão é perfeitamente igual. Na escala desse índice, essa situação dá um
-        <strong>Índice de Gini igual a 0</strong>.
+        Imagine uma festa com dez crianças e um bolo cortado em dez pedaços iguais. Como ninguém saiu na frente, a
+        divisão é perfeitamente igual: na escala desse índice, essa situação dá <strong>Gini igual a 0</strong>.
       </p>
 
       <p>
-        Agora pense no outro extremo: uma criança só pega o bolo inteiro e deixa as outras nove sem nada. Nesse grupo de
-        dez pessoas, o Gini dá exatamente 0,9; e quanto mais pessoas entrarem nessa conta, mais o número vai chegando
-        perto de <strong>1</strong>. O Índice de Gini funciona assim, numa escala de 0 a 1 (às vezes mostram de 0 a
-        100): quanto mais perto de zero, mais parecida é a divisão da renda; quanto mais perto de um, mais concentrado na
-        mão de poucos.
+        Do outro lado, imagine que uma criança só pega o bolo inteiro e deixa as outras nove sem nada. Nesse grupo de
+        dez, o Gini dá 0,9; aumentando o número de pessoas, o valor vai encostando em <strong>1</strong>. O Índice de
+        Gini varia de 0 a 1 (às vezes aparece de 0 a 100): quanto mais perto de zero, mais igual é a divisão; quanto mais
+        perto de um, maior a concentração.
       </p>
 
       <p>
-        Criado pelo estatístico italiano Corrado Gini em 1912, esse índice ajuda a acompanhar se a desigualdade no país
-        está subindo ou caindo. Na PNAD Contínua (olhando a renda por pessoa nas casas), o Gini do Brasil caiu de
+        Criado pelo estatístico italiano Corrado Gini em 1912, o índice ajuda a acompanhar se a desigualdade está caindo
+        ou subindo com o tempo. Pela PNAD Contínua, o Gini do rendimento domiciliar per capita no Brasil caiu de
         <strong>0,544 em 2019</strong> para <strong>0,518 em 2023</strong> e chegou a <strong>0,506 em 2024</strong>, o
-        menor ponto desde que essa série começou em 2012. Mesmo que a queda mostre uma melhora recente, ficar na casa
-        de 0,50 ainda deixa o Brasil num nível alto quando comparado a outros países.
+        menor ponto desde que a série começou em 2012, mas ainda alto quando comparado a outros países.
       </p>
 
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
-        <h4>Por que o mesmo ano pode aparecer com valores um pouco diferentes</h4>
+        <p class="box__selo">Revisão de série</p>
+        <h4>Por que o mesmo ano aparece com décimos diferentes</h4>
         <p>
-          Toda vez que o IBGE atualiza a base populacional, como aconteceu com os dados do Censo 2022, as séries
-          anteriores podem passar por revisão. Por isso você pode achar citações com 0,506 (primeira divulgação) ou
-          0,504 para o Gini de 2024, enquanto reportagens sobre a edição de 2025 apontaram 0,511. É um ajuste normal de
-          método, o que só reforça a importância de sempre anotar qual edição da pesquisa foi consultada.
+          Toda vez que o IBGE atualiza os pesos da população depois de um censo novo, as séries antigas passam por ajuste.
+          Por isso aparece às vezes 0,506 (primeira divulgação) ou 0,504 para o Gini de 2024, enquanto os dados de 2025
+          marcaram 0,511. Anotar de qual edição da pesquisa veio o dado evita confusão.
         </p>
       </aside>
 
       <h3>O que o Índice de Gini não mostra</h3>
 
       <p>
-        Todo número resumo mostra um lado da história e acaba escondendo outros. O Gini conta só como o bolo foi
-        <em>repartido</em>, sem dizer o <em>tamanho</em> desse bolo: dois países com o mesmo índice podem ter níveis de
-        riqueza bem diferentes. Além disso, o Gini nacional não mostra <em>onde</em> a desigualdade se concentra (se é
-        entre regiões, entre campo e cidade ou dentro de grupos específicos). Para enxergar essas distâncias, os
-        pesquisadores usam outras contas junto, como comparar a renda dos 10% mais ricos com a dos 40% mais pobres (a
-        chamada razão de Palma, que deu 13,4 vezes no Brasil em 2024).
+        O Gini só informa se a renda está bem distribuída ou concentrada, sem dizer se o país é rico ou pobre: duas
+        economias de tamanhos muito diferentes podem ter o mesmo índice. Além disso, o número nacional não mostra em que
+        lugar a diferença acontece (entre regiões, entre campo e cidade ou dentro da mesma capital). Por isso ele costuma
+        ser lido junto com outros recortes, como a razão entre os 10% mais ricos e os 40% mais pobres (13,4 vezes no
+        Brasil em 2024).
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
-        <h4>A geometria por trás do Gini</h4>
+        <p class="box__selo">Geometria do índice</p>
+        <h4>A curva de Lorenz por trás da conta</h4>
         <p>
-          Se a gente colocar a população em ordem da menor para a maior renda e for somando a fatia de cada pessoa, uma
-          divisão totalmente igual daria uma linha reta diagonal no gráfico. Na vida real, o desenho sempre faz uma
-          barriga para baixo da diagonal, chamada de <strong>curva de Lorenz</strong>. O Gini é justamente a área que
-          fica entre a reta e a curva (área A) dividida pela área total abaixo da reta (A + B): <strong>Gini = A ÷ (A +
-          B)</strong>. Quanto mais distante a curva ficar da reta, maior é a desigualdade.
+          Se colocarmos a população em ordem da menor para a maior renda e formos somando a parte de cada grupo, uma
+          divisão igual faria uma linha diagonal reta. Na vida real, o desenho faz uma barriga embaixo dessa reta,
+          chamada <strong>curva de Lorenz</strong>. O Gini é a área entre a reta e a curva (A) dividida por toda a área
+          embaixo da diagonal (A + B): <strong>Gini = A / (A + B)</strong>.
         </p>
       </aside>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 3 =================== -->
       <section class="ferramenta" id="ferramenta-bolo" aria-labelledby="ferr-bolo-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 3</p>
           <h3 id="ferr-bolo-titulo">A partilha do bolo conforme o Gini</h3>
           <p id="gini-ajuda">
-            Escolha um valor de Gini no controle deslizante ou nos botões prontos para ver como o bolo ficaria dividido
-            entre dez pessoas, da menor fatia (na esquerda) até a maior (na direita).
+            Escolha um valor de Gini no controle ou nos botões prontos para ver como o bolo ficaria dividido entre dez
+            pessoas, da menor fatia (esquerda) até a maior (direita).
           </p>
         </header>
 
@@ -1069,63 +890,53 @@
           <p id="gini-texto">Com Gini 0,50, as parcelas da extremidade direita superam amplamente as da esquerda.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Como referência do texto: Gini 0 representa repartição igual; valores próximos a 1 indicam concentração quase total.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Gini 0 representa divisão igual; valores próximos de 1 indicam concentração máxima.</p></noscript>
       </section>
 
       <h3>O IDH como um boletim de três matérias</h3>
 
       <p>
-        Enquanto o Gini olha para a desigualdade na divisão da renda, o <strong>IDH</strong> (Índice de Desenvolvimento
-        Humano) tenta medir se as pessoas têm boas condições de vida em saúde, educação e renda. Criado em 1990 pelo
-        Programa das Nações Unidas para o Desenvolvimento (PNUD), com base nas ideias dos economistas Mahbub ul Haq e
-        Amartya Sen, o índice partiu de uma crítica simples: o avanço de um país não dá para ser medido só pelo quanto
-        de dinheiro ele produz.
-      </p>
-
-      <p>
-        A conta lembra bastante um boletim escolar com <strong>três matérias</strong>:
+        Criado em 1990 pelo PNUD com base nas ideias dos economistas Mahbub ul Haq e Amartya Sen, o
+        <strong>IDH</strong> (Índice de Desenvolvimento Humano) parte da ideia de que só olhar dinheiro não basta para
+        medir como um país vive. Ele junta três áreas em notas que vão de 0 a 1:
       </p>
       <ul class="lista-simples">
         <li><strong>Saúde:</strong> medida pela esperança de vida ao nascer.</li>
-        <li><strong>Educação:</strong> calculada pela média de anos que os adultos estudaram e pelos anos de escola esperados para as crianças.</li>
-        <li><strong>Renda:</strong> medida pelo rendimento nacional bruto por pessoa, ajustado ao poder de compra.</li>
+        <li><strong>Educação:</strong> média de anos de estudo dos adultos e anos de escola esperados para as crianças.</li>
+        <li><strong>Renda:</strong> rendimento nacional bruto por habitante, ajustado ao poder de compra de cada lugar.</li>
       </ul>
 
       <p>
-        Cada uma das três vira uma nota de 0 a 1, e depois juntam tudo no índice final. Pela tabela do PNUD, notas
-        abaixo de 0,550 são desenvolvimento humano “baixo”; de 0,550 a 0,699, “médio”; de 0,700 a 0,799, “alto”; e de
-        0,800 para cima, “muito alto”. No relatório de 2025 (com dados de 2023), o Brasil ficou com <strong>IDH de
-        0,786</strong>, no <strong>84º lugar entre 193 países</strong>, dentro da faixa de desenvolvimento alto (em 2022
-        tinha ficado com 0,780, na 89ª posição).
+        Pela tabela do PNUD, notas abaixo de 0,550 ficam na faixa “baixa”; de 0,550 a 0,699, “média”; de 0,700 a 0,799,
+        “alta”; e a partir de 0,800, “muito alta”. No Relatório de Desenvolvimento Humano 2025 (dados de 2023), o Brasil
+        ficou com <strong>0,786</strong>, no <strong>84º lugar entre 193 países e territórios</strong>, dentro da faixa de
+        desenvolvimento alto.
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
-        <h4>Como se calcula a nota da dimensão “saúde”</h4>
+        <p class="box__selo">Regra de três</p>
+        <h4>Como se calcula a dimensão “saúde”</h4>
         <p>
-          O PNUD define dois limites fixos: 20 anos de esperança de vida vale nota 0, e 85 anos vale nota 1. No relatório
-          de 2025, a estimativa da ONU para o Brasil foi de 75,85 anos (um número diferente dos 76,4 anos do IBGE
-          porque cada instituição usa seu próprio modelo). Fazendo a regra de proporção: (75,85 − 20) ÷ (85 − 20) =
-          55,85 ÷ 65 ≈ <strong>0,86</strong>, que é a nota brasileira em saúde naquele relatório.
+          O PNUD fixa dois limites: 20 anos de esperança de vida vale nota 0 e 85 anos vale nota 1. No relatório de 2025,
+          a conta da ONU para o Brasil foi de 75,85 anos (diferente dos 76,4 anos do IBGE porque usam tábuas diferentes).
+          Fazendo a regra de proporção: (75,85 − 20) / (85 − 20) = 55,85 / 65 ≈ <strong>0,86</strong>.
         </p>
       </aside>
 
       <p>
-        Tem uma escolha matemática bem importante na fórmula desde 2010: em vez de fazer a média aritmética comum, o IDH
-        usa a <strong>média geométrica</strong>, que é a raiz cúbica da multiplicação das três notas: IDH = ∛(saúde ×
-        educação × renda). A ideia é punir desequilíbrios fortes entre as áreas. Um país com 0,9 em saúde, 0,9 em
-        educação e 0,3 em renda teria média comum de 0,70 (faixa “alta”), mas pela média geométrica cai para perto de
-        0,62 (faixa “média”). Uma nota muito ruim em uma área puxa o resultado todo para baixo, evitando que muito
-        dinheiro esconda problemas sérios de saúde ou educação.
+        Desde 2010, o IDH trocou a média comum pela <strong>média geométrica</strong>: IDH = (saúde × educação ×
+        renda)<sup>1/3</sup>. A mudança evita que muita renda esconda problemas grandes na saúde ou na educação. Um país
+        com notas 0,90, 0,90 e 0,30 teria média comum de 0,70 (faixa “alta”), mas pela média geométrica cai para perto
+        de 0,62 (faixa “média”).
       </p>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 4 =================== -->
       <section class="ferramenta" id="ferramenta-idh" aria-labelledby="ferr-idh-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 4</p>
           <h3 id="ferr-idh-titulo">Calculadora comparativa do IDH</h3>
           <p id="idh-ajuda">
-            Mexa nas três notas (de 0 a 1) para ver quanto dá o IDH pela média geométrica e comparar com a média comum.
+            Os valores iniciais (0,86, 0,70 e 0,75) são um cenário hipotético para testar a calculadora. Mexa nos
+            controles para comparar a média geométrica oficial com a média comum.
           </p>
         </header>
 
@@ -1159,134 +970,112 @@
           <p id="idh-texto">Ajuste os controles deslizantes para comparar os dois métodos de cálculo.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. No exemplo acima, notas 0,9 / 0,9 / 0,3 resultam em IDH próximo de 0,62.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Notas 0,90 / 0,90 / 0,30 resultam em IDH próximo de 0,62.</p></noscript>
       </section>
 
       <h3>Da escala nacional ao município: o IDHM</h3>
 
       <p>
-        O IDH do país inteiro junta tudo numa única nota, e médias grandes acabam escondendo diferenças de região para
-        região. Para enxergar isso mais de perto, o PNUD, o Ipea e a Fundação João Pinheiro montaram o Atlas do
-        Desenvolvimento Humano no Brasil, calculando o <strong>IDHM</strong> (Índice de Desenvolvimento Humano
-        Municipal) para os mais de 5.500 municípios brasileiros. Na série feita com os censos até 2010, o IDHM médio do
-        Brasil tinha subido de 0,493, em 1991, para 0,727.
+        Uma nota única para um país inteiro acaba escondendo diferenças grandes entre cidades. Por isso, o PNUD, o Ipea e
+        a Fundação João Pinheiro montaram o Atlas do Desenvolvimento Humano no Brasil e calcularam o <strong>IDHM</strong>
+        para os mais de 5.500 municípios. Na série feita até o Censo 2010, o IDHM médio do Brasil era 0,727, mas ia de
+        <strong>0,862 em São Caetano do Sul (SP)</strong> até <strong>0,418 em Melgaço (PA)</strong>, no arquipélago do
+        Marajó.
       </p>
 
       <p>
-        Só que olhando para dentro do país, a distância entre as cidades era gigante. São Caetano do Sul (SP), no ABC
-        paulista, liderava com <strong>0,862</strong>, enquanto Melgaço (PA), lá no arquipélago do Marajó, marcava
-        <strong>0,418</strong>. Essa diferença de 0,444 ponto mostra como o mesmo Brasil tinha, na mesma pesquisa,
-        lugares com nível muito alto e lugares com nível baixo de desenvolvimento, o que mostra bem o papel da Geografia
-        de localizar onde os números médios escondem desigualdades. (Esses dados de municípios são da série do Censo
-        2010; vale sempre conferir as atualizações do Atlas para o Censo 2022.)
+        Não precisa sair do Rio Grande do Norte para ver essa diferença de perto. Na mesma base do Atlas Brasil (2010),
+        <strong>Natal</strong> marcava <strong>0,763</strong> (faixa de desenvolvimento humano alto), enquanto municípios
+        pequenos do Alto Oeste potiguar ficavam bem abaixo, como <strong>Viçosa (0,592)</strong> e <strong>Venha-Ver
+        (0,555)</strong>, ambos na faixa baixa daquele levantamento.
       </p>
 
+      <figure class="figura-mapa">
+        <img src="imagem.png"
+             alt="Mapa temático do IDH-M dos municípios do Rio Grande do Norte baseado no Atlas de Desenvolvimento Humano (PNUD, 2010), com faixas de 0,530 a 0,766 e regiões prioritárias."
+             loading="lazy">
+        <figcaption>
+          <strong>O contraste potiguar no mapa:</strong> polos urbanos como Natal (0,763) aparecem em amarelo claro na
+          faixa mais alta (0,710–0,766), enquanto grande parte dos municípios do Agreste, Central e Oeste fica nos tons
+          mais escuros de marrom (0,530–0,605). Repare como olhar a legenda faz diferença: aqui, a cor mais escura
+          indica o IDH-M mais baixo, e não o maior. Fonte dos dados: Atlas de Desenvolvimento Humano (PNUD, 2010).
+          Mapa publicado originalmente por Barbosa, Paz e Dantas (<em>Confins</em>, nº 32, 2017).
+        </figcaption>
+      </figure>
+
       <aside class="box box--curiosidade">
-        <p class="box__selo">Curiosidade</p>
+        <p class="box__selo">Desconto na nota</p>
         <h4>Quando o IDH incorpora a desigualdade</h4>
         <p>
-          O PNUD calcula também o <strong>IDH ajustado à desigualdade</strong>, que desconta da nota original o que se
-          perde quando saúde, educação e renda ficam mal distribuídas dentro do país. Segundo divulgação da Agência Brasil
-          sobre o relatório de 2025, o índice ajustado do Brasil cai para <strong>0,594</strong>, jogando o país para a
-          105ª posição e para a faixa “média”. Gini e IDH funcionam assim, um completando o outro: um mede a desigualdade
-          na divisão, o outro mede até onde vão longevidade, educação e renda.
+          O PNUD também calcula o <strong>IDH ajustado à desigualdade</strong>, que desconta da nota do país o que se
+          perde quando saúde, educação e renda estão mal repartidas lá dentro. No relatório de 2025, a nota ajustada do
+          Brasil cai de 0,786 para <strong>0,594</strong> (105ª posição), descendo da faixa alta para a média.
         </p>
-      </aside>
-
-      <aside class="box box--resumo" aria-labelledby="resumo3-titulo">
-        <p class="box__selo">Para guardar</p>
-        <h4 id="resumo3-titulo">Em uma frase</h4>
-        <p>O Índice de Gini mede a desigualdade na repartição da renda; o IDH avalia saúde, educação e renda pela média geométrica, penalizando desequilíbrios entre essas dimensões.</p>
-        <p class="desafio"><strong>Exercício sugerido:</strong> na calculadora de IDH, teste três cenários: um equilibrado, um com educação bem baixa e outro com renda bem baixa, vendo em qual deles a nota cai mais em relação à média comum.</p>
       </aside>
     </article>
 
-    <!-- =====================================================================
-         BLOCO 8 — REPORTAGEM 4: GRÁFICOS QUE ENGANAM
-         ===================================================================== -->
     <article class="reportagem" id="reportagem-graficos" aria-labelledby="rep4-titulo">
       <p class="genero-etiqueta">Reportagem · Estatística e Mídia · <span class="tempo-leitura">leitura de cerca de 10 min</span></p>
       <h2 id="rep4-titulo">Gráficos que mentem dizendo a verdade</h2>
       <p class="linha-fina">
-        Um gráfico pode ser montado só com números corretos e, mesmo assim, deixar uma impressão totalmente errada.
-        Conheça os seis truques visuais mais comuns em notícias e redes sociais e aprenda a perceber cada um.
+        Mesmo quando todos os números de um gráfico estão corretos, o jeito de desenhar a escala, as figuras e o período
+        de tempo pode levar o leitor a uma conclusão errada logo na primeira olhada.
       </p>
-
-      <aside class="box box--objetivos" aria-labelledby="obj4-titulo">
-        <p class="box__selo">Nesta reportagem você vai aprender</p>
-        <h4 id="obj4-titulo" class="so-leitor">Objetivos de leitura</h4>
-        <ul>
-          <li>seis recursos visuais que enganam usando números verdadeiros;</li>
-          <li>como medir exageros no desenho pelo “fator de mentira”;</li>
-          <li>por que mapas, porcentagens e recortes de tempo pedem atenção redobrada;</li>
-          <li>uma lista rápida de sinais de alerta para usar no dia a dia.</li>
-        </ul>
-      </aside>
 
       <h3>A percepção visual vem antes da leitura dos números</h3>
 
       <p>
-        Quando a gente olha para um gráfico, o cérebro lê imagem e número em velocidades diferentes. Em menos de um
-        segundo, o olho já captou a <em>forma</em> geral (uma barra muito maior que a outra ou uma linha subindo rápido),
-        e só depois que a gente vai ler os números pequenos nos eixos. Quando o desenho não bate direito com o dado, a
-        primeira impressão costuma ficar gravada na cabeça de quem viu.
-      </p>
-
-      <p>
-        Lá em 1954, o jornalista americano Darrell Huff resumiu esse problema no clássico <em>Como mentir com
-        estatística</em>, com ilustrações de Irving Geis. A lição continua atual: <strong>números verdadeiros ligados a
-        um desenho distorcido criam uma mensagem enganosa que resiste até quando os valores estão ali escritos</strong>.
+        Quando batemos o olho num gráfico, o desenho chega antes dos números. Em menos de um segundo a gente já percebe
+        uma barra gigante perto da outra ou uma linha despencando, e só depois vai ler os números pequenos nos eixos. Lá
+        em 1954, o jornalista americano Darrell Huff já mostrava em <em>Como mentir com estatística</em> como dados
+        verdadeiros em desenhos distorcidos criam uma impressão errada que gruda na cabeça.
       </p>
 
       <aside class="box box--dica">
         <p class="box__selo">Antes de começar</p>
         <h4>Nem sempre é de propósito</h4>
         <p>
-          Muitos gráficos confusos saem por pressa de fechamento, falta de prática ou porque a própria planilha ajusta a
-          escala no automático. Os exemplos aqui embaixo foram feitos só para explicar o mecanismo ou usando dados
-          públicos oficiais, sem mirar nenhum jornal ou perfil específico.
+          Muita confusão em gráfico nasce da pressa na edição ou de planilhas que cortam a escala vertical no automático
+          para aproveitar espaço na tela. Os exemplos abaixo usam dados públicos reais ou cenários simples só para
+          mostrar como cada efeito funciona.
         </p>
       </aside>
 
       <h3>Truque 1: a régua com origem cortada</h3>
 
       <p>
-        Em gráficos de barras, o eixo vertical funciona como uma régua: o tamanho de cada barra representa o valor que
-        está ali. Por isso, a escala precisa começar no zero, garantindo que uma barra com o dobro da altura seja mesmo
-        o dobro do número. Quando cortam o eixo e fazem ele começar perto dos valores medidos, diferenças bem pequenas
-        ganham cara de mudança gigante.
+        Em gráficos de barras, a altura da coluna mostra o tamanho do valor; por isso, a régua vertical precisa começar
+        no zero. Quando cortam a base e começam o eixo perto dos números medidos, uma mudança pequena ganha cara de tombo
+        gigante.
       </p>
 
       <p>
-        Vamos testar isso com um dado real: o Índice de Gini do Brasil passou de <strong>0,518 em 2023</strong> para
-        <strong>0,506 em 2024</strong>, uma queda pequena de 0,012 ponto (cerca de 2,3%). Com a régua começando no zero,
-        as duas colunas ficam quase da mesma altura. Só que se o eixo começar em 0,50, a barra de 2023 passa a medir
-        0,018 (0,518 − 0,50) e a de 2024 encolhe para 0,006 (0,506 − 0,50), ficando com <strong>um terço</strong> da
-        altura da primeira. Quem olha rápido acha que a desigualdade despencou 67%, mesmo todos os números escritos
-        estando certos.
+        Veja um caso real: o Índice de Gini do Brasil passou de <strong>0,518 em 2023</strong> para <strong>0,506 em
+        2024</strong>, uma queda pequena de 0,012 ponto (cerca de 2,3%). Com a régua no zero, as duas colunas ficam
+        quase do mesmo tamanho. Só que se o eixo começar em 0,50, a barra de 2023 passa a medir 0,018 acima da base e a
+        de 2024 cai para 0,006: exatamente <strong>um terço</strong> da altura da primeira, fazendo parecer que houve
+        uma queda de 67% com todos os números corretos escritos em cima.
       </p>
 
       <aside class="box box--conta">
-        <p class="box__selo">Conta de cabeça</p>
-        <h4>O “fator de mentira” de Tufte</h4>
+        <p class="box__selo">Fator de mentira</p>
+        <h4>A conta proposta por Edward Tufte</h4>
         <p>
-          O estatístico Edward Tufte criou uma conta simples para testar gráficos chamada <strong>fator de mentira</strong>
-          (<em>lie factor</em>): você divide a variação que aparece no desenho pela variação real dos dados. Um gráfico
-          honesto dá fator igual a 1. No exemplo de cima, o desenho passa a ideia de queda de uns 67% para uma redução
-          real de 2,3%: dividindo um pelo outro, chega perto de <strong>29</strong>, exagerando o tamanho da queda em
-          quase trinta vezes.
+          O estatístico Edward Tufte chamou de <strong>fator de mentira</strong> (<em>lie factor</em>) a divisão entre o
+          tamanho da mudança que aparece no desenho e a variação real dos dados. Um gráfico honesto dá fator igual a 1.
+          No exemplo do Gini cortado em 0,50, o desenho passa ideia de queda perto de 67% para uma redução real de 2,3%
+          (um exagero de quase <strong>29 vezes</strong>).
         </p>
       </aside>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 5 =================== -->
       <section class="ferramenta" id="ferramenta-eixo" aria-labelledby="ferr-eixo-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 5</p>
           <h3 id="ferr-eixo-titulo">A régua cortada</h3>
           <p id="eixo-ajuda">
             Os gráficos abaixo usam exatamente os mesmos dados reais: o Gini do Brasil em 2023 (0,518) e em 2024
-            (0,506). Clique em “Alternar” ou mexa no ponto onde o eixo começa para ver como a manchete e o fator de
-            mentira mudam.
+            (0,506). Clique em “Alternar” ou mexa no ponto inicial do eixo para comparar o desenho honesto e o
+            manipulado.
           </p>
         </header>
 
@@ -1313,34 +1102,32 @@
           <p id="eixo-texto">Com a régua começando no zero, o desenho mostra o que os dados mostram: uma queda pequena.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Com o eixo iniciado em 0,50, a barra de 2024 passa a medir um terço da de 2023.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Com o eixo iniciado em 0,50, a barra de 2024 mede um terço da de 2023.</p></noscript>
       </section>
 
       <p>
-        Um detalhe técnico importante: cortar o eixo nem sempre está errado. Em gráficos de <em>linha</em> que mostram
-        mudanças contínuas no tempo, como a temperatura de uma cidade ao longo do dia, dá para cortar a escala vertical
-        desde que fique bem avisado onde começou. Já em gráficos de <em>barras</em>, onde o próprio comprimento da barra
-        representa o tamanho do número, a base tem que começar no zero.
+        Vale uma exceção importante: em gráficos de <em>linha</em> que acompanham mudanças contínuas, como temperatura
+        ao longo do dia ou pressão arterial, dá até para cortar o eixo vertical para dar zoom nos detalhes, desde que
+        fique bem visível onde a régua começou. O erro grave está em gráficos de <em>barras</em>, onde o olho compara o
+        comprimento inteiro das colunas.
       </p>
 
       <h3>Truque 2: figuras que crescem em duas dimensões</h3>
 
       <p>
-        Muitos infográficos trocam barras por desenhos (pessoas, moedas, casinhas). O problema aparece quando um valor
-        dobra e quem fez o desenho dobra tanto a altura quanto a largura da figura para ela não ficar esticada. Só que
-        quando você dobra os dois lados, a <strong>área</strong> aumenta <strong>quatro vezes</strong> (2 × 2 = 4); e se
-        for um desenho em 3D, o volume parece multiplicar por oito (2 × 2 × 2). Como nosso olho compara área, o que só
+        Quando trocam barras retas por desenhos (casas, moedas, sacos de arroz) e dobram altura e largura ao mesmo tempo
+        para a figura não ficar esticada, a <strong>área total</strong> aumenta quatro vezes (2 × 2 = 4). Se tiver efeito
+        em 3D, o volume parece oito vezes maior (2 × 2 × 2). Como nosso olho compara a mancha ocupada na tela, o que só
         dobrou parece que quadruplicou.
       </p>
 
-      <!-- =================== FERRAMENTA MÃO NA MASSA 6 =================== -->
       <section class="ferramenta" id="ferramenta-desenhos" aria-labelledby="ferr-pict-titulo">
         <header class="ferramenta__cabecalho">
           <p class="ferramenta__selo">Mão na massa nº 6</p>
           <h3 id="ferr-pict-titulo">O desenho que cresce para os dois lados</h3>
           <p id="pict-ajuda">
-            Escolha quantas vezes o valor real aumentou e compare o crescimento só na altura (que fica fiel ao dado) com
-            o crescimento em altura e largura ao mesmo tempo.
+            Escolha quantas vezes o valor real aumentou e compare o crescimento apenas na altura (fiel ao dado) com a
+            ampliação em altura e largura ao mesmo tempo.
           </p>
         </header>
 
@@ -1364,98 +1151,96 @@
 
         <div class="ferramenta__saida" aria-live="polite">
           <dl class="indicadores">
-            <div><dt>Área do desenho novo ÷ área do original</dt><dd id="pict-area">4,0 vezes</dd></div>
+            <div><dt>Área do desenho novo / área do original</dt><dd id="pict-area">4,0 vezes</dd></div>
           </dl>
           <p id="pict-texto">O número real dobrou, mas o desenho ocupa quatro vezes mais espaço.</p>
         </div>
 
-        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Quando altura e largura dobram juntas, a área da figura quadruplica.</p></noscript>
+        <noscript><p class="aviso-noscript">Esta simulação requer JavaScript. Quando altura e largura dobram juntas, a área quadruplica.</p></noscript>
       </section>
 
       <h3>Truque 3: recorte conveniente da janela de tempo</h3>
 
       <p>
-        Todo gráfico de linha depende de onde ele começa e onde ele termina, e quem faz o gráfico escolhe esses dois
-        pontos. Num exemplo simples, imagine que na cidade fictícia de Vila Exemplo, no Sul do Brasil, a temperatura
-        média do mês suba de 19 °C em julho para 27 °C em dezembro. Mostrando só esses seis meses, dá fácil para fazer
-        uma manchete falando de calor disparado; mas se mostrar os doze meses do ano todo, aparece que é só o ciclo
-        normal entre inverno e verão. Esse truque de escolher só o pedaço que interessa tem até nome em inglês:
-        <em>cherry-picking</em> (ou seleção enviesada).
+        Onde um gráfico de linha começa e termina muda toda a história contada. Pelas Normais Climatológicas do INMET
+        (1991–2020) para Natal, a temperatura média anual é de 26,5 °C e as máximas médias vão de 28,4 °C em julho a
+        30,7 °C entre fevereiro e março. Se alguém mostrar só a subida de julho até março falando de “escalada repentina”,
+        esconde o ciclo normal das estações que aparece no ano inteiro (ou numa série de várias décadas). Esse recorte
+        escolhido a dedo tem até nome: <em>cherry-picking</em>.
       </p>
 
       <h3>Truque 4: dois eixos paralelos e falsa causalidade</h3>
 
       <p>
-        Gráficos com duas linhas e duas escalas verticais diferentes deixam você esticar e encolher os números até duas
-        coisas que não têm nada a ver parecerem andar juntas. Essa coincidência no desenho passa a impressão de que uma
-        coisa causa a outra. O exemplo mais famoso junta vendas de sorvete e casos de afogamento: os dois sobem no
-        verão, não porque tomar sorvete cause afogamento, mas porque ambos acontecem por causa de um terceiro fator em
-        comum, que é o calor. Na estatística isso é regra básica: <strong>correlação não quer dizer causalidade</strong>.
+        Gráficos com duas linhas e duas escalas verticais diferentes (uma na esquerda e outra na direita) deixam esticar
+        e encolher os números até duas coisas sem relação parecerem coladas. Entre março e julho em Natal, quando cai
+        boa parte dos cerca de 1.691 mm de chuva anuais medidos pelo INMET, sobem juntos a venda de guarda-chuvas e os
+        atendimentos de gripes e resfriados. Juntar as duas curvas não significa que guarda-chuva cause gripe: as duas
+        coisas respondem à época de chuva. <strong>Correlação não quer dizer causalidade</strong>.
       </p>
 
       <h3>Truque 5: porcentagens sem base e totais sem proporção</h3>
 
       <p>
-        Manchetes dizendo que tal problema “dobrou” chamam atenção na hora, mas pedem uma pergunta antes: dobrou a
-        partir de quanto? Passar de 1 caso em 10.000 para 2 em 10.000 é realmente um aumento de 100%, só que o risco
-        continua super baixo.
-      </p>
-
-      <p>
-        O mesmo erro acontece quando comparam totais brutos entre cidades de tamanhos diferentes. Pense num exemplo: a
-        Cidade A tem 100 médicos e a Cidade B tem 20. Olhando por cima, a Cidade A parece bem melhor atendida. Mas quando
-        a gente vê que A tem 200.000 moradores (1 médico para cada 2.000 pessoas) e B tem 10.000 moradores (1 médico
-        para cada 500 pessoas), dá para ver que a Cidade B tem cobertura quatro vezes maior. Por isso que o cálculo
-        <strong>per capita</strong> faz tanta diferença.
+        Dizer que um problema “subiu 100%” chama atenção na hora, mas não informa se saiu de 1 para 2 casos ou de 1.000
+        para 2.000. O mesmo acontece quando comparam totais brutos entre cidades de tamanhos muito diferentes. No Censo
+        2022, Natal tinha <strong>751.300 habitantes</strong>, enquanto Viçosa (também no Rio Grande do Norte) contava
+        <strong>1.822 moradores</strong> (população cerca de 412 vezes menor). Comparar quantidade total de escolas,
+        leitos ou empresas sem dividir pelo número de moradores (conta <strong>per capita</strong> ou por mil
+        habitantes) faz a cidade maior parecer melhor ou pior apenas pelo tamanho.
       </p>
 
       <h3>Truque 6: mapas e projeções que distorcem proporções</h3>
 
       <p>
-        Mapas pintados por estado ou município têm uma armadilha parecida com a dos desenhos: nosso olho associa o
-        tamanho do território à força do dado. O Amazonas tem mais de 1,5 milhão de km², mas menos de 4 milhões de
-        habitantes; num mapa pintado por percentuais estaduais, aquela mancha enorme puxa toda a atenção na frente de
-        estados pequenos e cheios de gente. Para não cair nisso, a cartografia usa mapas de pontos, taxas proporcionais
-        ou <em>cartogramas</em>, onde cada região muda de tamanho de acordo com a população.
+        Em mapas pintados por estado ou município (chamados mapas coropléticos), o olho associa o tamanho da mancha no
+        papel à força do dado. Basta lembrar do mapa do IDH-M do Rio Grande do Norte da reportagem anterior: municípios
+        grandes em área no sertão ocupam muito mais espaço na tela do que cidades pequenas em território e cheias de
+        gente no Leste potiguar, e a inversão de cores na legenda (marrom escuro para IDH-M baixo, amarelo claro para
+        alto) mostra por que ninguém pode ler um mapa sem conferir a legenda primeiro.
       </p>
 
       <p>
-        Até o mapa-múndi tradicional envolve escolhas de geometria. Na projeção de Mercator (muito boa para navegação
-        porque mantém os ângulos certos), as áreas perto dos polos ficam esticadas: a Groenlândia parece quase do mesmo
-        tamanho da África, sendo que o continente africano é cerca de 14 vezes maior na área real. Toda tentativa de
-        achatar uma esfera num papel escolhe o que vai preservar e o que vai distorcer.
+        No Brasil todo isso fica ainda mais forte: o Amazonas passa de 1,5 milhão de km² com menos de 4 milhões de
+        moradores, dominando qualquer mapa estadual colorido. Em escala mundial, a projeção de Mercator mantém os ângulos
+        certos para navegação marítima, mas estica as áreas perto dos polos, fazendo a Groenlândia parecer do tamanho da
+        África quando o continente africano é cerca de 14 vezes maior na área real.
       </p>
 
+      <figure class="figura-mapa">
+        <img src="imagem2.png"
+             alt="Sobreposição comparando a projeção Equal Earth, em laranja, sobre a projeção de Mercator, em azul, mostrando o aumento exagerado das áreas perto dos polos."
+             loading="lazy">
+        <figcaption>
+          <strong>Sobreposição de projeções:</strong> a projeção de área equivalente Equal Earth (laranja) em cima da
+          projeção de Mercator (azul). Perto do Equador, como na África, os dois contornos quase batem; já perto dos
+          polos, como na Groenlândia e na Antártida, a mancha azul se espalha muito além do tamanho real. Fonte: GeoOne.
+        </figcaption>
+      </figure>
+
       <aside class="box box--dica">
-        <p class="box__selo">Síntese prática</p>
+        <p class="box__selo">Resumo de bolso</p>
         <h4>Seis sinais de alerta diante de um gráfico</h4>
         <ol>
           <li>O eixo vertical <strong>não começa no zero</strong> em gráficos de barras.</li>
           <li>Figuras ilustrativas <strong>crescem na altura e na largura juntas</strong>.</li>
-          <li>O período de tempo mostrado parece <strong>recortado de um jeito conveniente</strong>.</li>
-          <li>Existem <strong>dois eixos verticais</strong> com escalas diferentes na mesma imagem.</li>
-          <li>Porcentagens gigantes escondem os <strong>números reais de partida</strong>.</li>
-          <li>Faltam <strong>fonte, ano de referência ou unidade de medida</strong>.</li>
+          <li>A janela de tempo parece <strong>recortada só no trecho que convém</strong>.</li>
+          <li>Há <strong>dois eixos verticais</strong> separados sugerindo causa e efeito.</li>
+          <li>Porcentagens grandes escondem o <strong>número real de partida</strong>.</li>
+          <li>Faltam <strong>fonte, ano de referência, legenda clara ou unidade</strong>.</li>
         </ol>
-      </aside>
-
-      <aside class="box box--resumo" aria-labelledby="resumo4-titulo">
-        <p class="box__selo">Para guardar</p>
-        <h4 id="resumo4-titulo">Em uma frase</h4>
-        <p>Um gráfico confiável começa no zero nas barras, respeita a proporção da área, mostra a janela de tempo inteira e informa fonte, ano e unidade.</p>
-        <p class="desafio"><strong>Exercício sugerido:</strong> pegue um gráfico de barras recente de qualquer notícia e confira onde começa o eixo vertical e se tem fonte indicada.</p>
       </aside>
     </article>
 
-    <!-- =====================================================================
-         BLOCO 8B — RESENHA
+<!-- =====================================================================
+         BLOCO 8B - RESENHA
          ===================================================================== -->
     <article class="resenha" id="resenha" aria-labelledby="resenha-titulo">
       <p class="genero-etiqueta">Resenha · Livro · <span class="tempo-leitura">leitura de cerca de 3 min</span></p>
       <h2 id="resenha-titulo">O pequeno clássico que ensinou a desconfiar de gráficos</h2>
       <p class="linha-fina">
         Lançado há mais de setenta anos, o livro de Darrell Huff continua sendo uma das melhores portas de entrada para
-        aprender a pensar de forma crítica na frente de médias, amostras e gráficos.
+        olhar médias, amostras e gráficos com mais desconfiança.
       </p>
 
       <dl class="ficha-obra">
@@ -1466,51 +1251,51 @@
       </dl>
 
       <p>
-        Darrell Huff não era estatístico de universidade, e sim jornalista acostumado a traduzir assuntos técnicos para o
-        público comum. Isso explica por que o livro desce tão fácil: sem encher de álgebra e demonstração pesada, ele
-        junta histórias curtas e os desenhos marcantes de Irving Geis para mostrar como números verdadeiros podem
-        empurrar para conclusões distorcidas.
+        Darrell Huff não era professor de estatística, e sim jornalista acostumado a traduzir assuntos técnicos para quem
+        lia jornal todo dia. Isso ajuda a explicar por que o livro desce tão fácil: sem encher as páginas de demonstração
+        pesada, ele junta casos curtos e os desenhos de Irving Geis para mostrar como números verdadeiros podem empurrar
+        o leitor para uma conclusão torta.
       </p>
 
       <p>
-        Dividido em dez capítulos curtinhos, o livro faz um catálogo de armadilhas bem conhecidas: amostras viciadas onde
-        só responde quem quer, troca proposital entre média, mediana e moda, números soltos sem falar o tamanho da
-        amostra, gráficos com eixos cortados, desenhos fora de escala e correlações vendidas como se fossem causa e
-        efeito (várias coisas que a gente mostrou aqui na revista).
+        Em dez capítulos curtinhos, o livro monta um catálogo de truques bem conhecidos: amostras viciadas onde só
+        responde quem quer, troca proposital entre média, mediana e moda, números soltos sem avisar o tamanho da amostra,
+        gráficos com o eixo cortado, desenhos fora de escala e coincidências vendidas como causa e efeito. Vários desses
+        mecanismos são os mesmos que testamos nos simuladores desta edição.
       </p>
 
       <p>
-        O último capítulo vira a chave e dá cinco perguntas simples para não engolir qualquer dado que aparece na frente:
-        quem está falando isso? Como conseguiu essa informação? O que ficou de fora? Mudaram o critério no meio do
-        caminho? E a conclusão faz sentido? Foi daí que tiramos a base para montar o nosso guia prático logo a seguir.
+        No último capítulo, Huff vira a chave e deixa cinco perguntas rápidas para não engolir qualquer dado que aparece
+        pela frente: quem está falando isso? Como conseguiu essa informação? O que ficou de fora? Mudaram o critério no
+        meio do caminho? E a conclusão faz sentido? Foi daí que saiu a base do guia prático logo abaixo.
       </p>
 
       <h3>Alcance e limites da obra</h3>
 
       <ul class="lista-simples">
-        <li><strong>Pontos fortes:</strong> leitura leve, desenhos que ajudam de verdade a entender o texto e ritmo rápido, ótimo para quem está começando a olhar dados com olhar mais crítico.</li>
-        <li><strong>Limites:</strong> muitos exemplos vêm de propagandas e jornais dos Estados Unidos nos anos 1950; além disso, quem lê rápido demais pode acabar achando que nenhuma pesquisa presta, o que também é exagero.</li>
-        <li><strong>Cuidado de leitura:</strong> a ideia do livro não é jogar a estatística fora, e sim aprender a fazer as perguntas certas para ela.</li>
+        <li><strong>Pontos fortes:</strong> leitura leve, desenhos que realmente ajudam a enxergar o problema e ritmo rápido, ótimo para quem está começando a ler dados com mais atenção.</li>
+        <li><strong>Limites:</strong> muitos exemplos vêm de anúncios e jornais dos Estados Unidos nos anos 1950; além disso, quem lê na pressa pode sair achando que nenhuma pesquisa presta, o que também é exagero.</li>
+        <li><strong>Cuidado de leitura:</strong> a proposta do livro não é descartar a estatística, e sim aprender a cobrar contexto dela.</li>
       </ul>
 
       <p>
         <strong>Para quem?</strong> Para estudantes de graduação e ensino médio, jornalistas, professores e qualquer pessoa
-        que lê notícias todo dia. Quem quiser ir mais fundo na parte visual dos gráficos encontra uma continuação mais
-        técnica em <em>The Visual Display of Quantitative Information</em>, de Edward Tufte, livro onde aparece formalizado
-        o “fator de mentira” que vimos antes.
+        que acompanha notícias e redes sociais. Quem quiser ir mais fundo na parte visual dos gráficos encontra uma
+        continuação mais técnica em <em>The Visual Display of Quantitative Information</em>, de Edward Tufte, onde aparece
+        formalizado o “fator de mentira” visto na reportagem anterior.
       </p>
 
     </article>
 
     <!-- =====================================================================
-         BLOCO 9 — GUIA PRÁTICO + MINI-TESTE
+         BLOCO 9 - GUIA PRÁTICO + MINI-TESTE
          ===================================================================== -->
     <section class="guia" id="guia-pratico" aria-labelledby="guia-titulo">
       <p class="genero-etiqueta">Guia prático · Serviço</p>
       <h2 id="guia-titulo">Sete perguntas antes de compartilhar um número</h2>
       <p class="linha-fina">
-        Números fora de contexto correm rápido nas redes porque passam ar de coisa científica. Esta lista junta sete
-        checagens rápidas que dá para fazer em menos de um minuto antes de repassar qualquer estatística.
+        Números soltos circulam rápido nas redes porque passam ar de certeza científica. Esta lista reúne sete checagens
+        rápidas que cabem em menos de um minuto antes de repassar qualquer estatística.
       </p>
 
       <h3>Quadro de síntese: cinco ferramentas, cinco perguntas</h3>
@@ -1524,21 +1309,21 @@
           <tr><th scope="row">Média</th><td>Quanto daria para cada pessoa numa divisão igual?</td><td>Valores muito altos ou muito baixos puxam o resultado.</td></tr>
           <tr><th scope="row">Mediana</th><td>Qual valor fica no meio da fila ordenada?</td><td>Não mostra o tamanho da distância nas pontas da fila.</td></tr>
           <tr><th scope="row">Índice de Gini</th><td>Quão desigual é a divisão da renda?</td><td>Não diz o total de riqueza nem onde a desigualdade se concentra.</td></tr>
-          <tr><th scope="row">IDH</th><td>O lugar combina saúde, educação e renda?</td><td>Por ser média do país inteiro, esconde diferenças entre cidades.</td></tr>
+          <tr><th scope="row">IDH</th><td>O lugar combina saúde, educação e renda?</td><td>Por ser nota nacional, esconde diferenças fortes entre cidades.</td></tr>
         </tbody>
       </table>
-            
+
       <h3>As sete perguntas</h3>
-      <p> 
-      Pense em uma notícia, post ou gráfico que viu recentemente e chamou a sua atenção, e vá marcando cada ponto abaixo para testar se o dado
-      passa no filtro, ou deixe a lista guardada para usar antes de repassar qualquer dado.
+      <p>
+        Pense em alguma notícia, post ou gráfico que apareceu para você nos últimos dias e vá marcando cada item abaixo
+        para testar se o número passa no filtro, ou deixe a lista por perto para consultar depois.
       </p>
-      
+
       <ul class="checklist" id="checklist">
         <li>
           <label>
             <input type="checkbox" id="check-1">
-            <span><strong>1. Quem produziu o dado?</strong> Confira a fonte: IBGE, universidade ou órgão oficial. Print solto sem dizer de onde veio não dá confiança nenhuma.</span>
+            <span><strong>1. Quem produziu o dado?</strong> Confira a fonte: IBGE, universidade ou órgão oficial. Print solto sem dizer de onde veio não dá segurança nenhuma.</span>
           </label>
         </li>
         <li>
@@ -1556,7 +1341,7 @@
         <li>
           <label>
             <input type="checkbox" id="check-4">
-            <span><strong>4. É média ou mediana?</strong> Quando o assunto for renda, salário ou preço, desconfie se poucos valores altos não estão puxando a média para cima.</span>
+            <span><strong>4. É média ou mediana?</strong> Quando o assunto for renda, salário ou preço, vale conferir se poucos valores altos não estão puxando a média para cima.</span>
           </label>
         </li>
         <li>
@@ -1628,7 +1413,7 @@
             <summary>Ver a resposta</summary>
             <p>
               A base mostra crianças e adolescentes. Caindo de 38,2% para 19,8%, a base se estreita, enquanto a vida
-              mais longa vai alargando o meio e o topo, formando o formato de barril.
+              mais longa vai alargando o meio e o topo, formando o desenho de barril.
             </p>
           </details>
         </fieldset>
@@ -1639,49 +1424,49 @@
     </section>
 
     <!-- =====================================================================
-         BLOCO 9B — PERGUNTAS E RESPOSTAS
+         BLOCO 9B - PERGUNTAS E RESPOSTAS
          ===================================================================== -->
     <section class="perguntas" id="perguntas" aria-labelledby="perguntas-titulo">
       <p class="genero-etiqueta">Perguntas e respostas</p>
       <h2 id="perguntas-titulo">Perguntas diretas, respostas claras</h2>
       <p class="linha-fina">
-        Dúvidas comuns sobre o Censo, indicadores sociais e leitura de gráficos, respondidas direto ao ponto e sem
-        enrolação. Clique em cada pergunta para abrir a resposta.
+        Dúvidas comuns sobre o Censo, indicadores sociais e leitura de gráficos, respondidas sem rodeio. Clique em cada
+        pergunta para abrir a resposta.
       </p>
       <div class="perguntas__lista">
         <details class="pergunta-detalhe">
           <summary>O que é o IBGE e por que reúne Geografia e Estatística no mesmo nome?</summary>
-          <p>O Instituto Brasileiro de Geografia e Estatística (IBGE) é o órgão público federal que cuida das estatísticas oficiais e do mapeamento do país. Montado entre 1936 e 1938, ele juntou no mesmo lugar quem analisa números da população e da economia (estatística) e quem mapeia o território brasileiro (geografia), que é a mesma mistura que guia esta revista.</p>
+          <p>O Instituto Brasileiro de Geografia e Estatística (IBGE) é o órgão público federal responsável pelas estatísticas oficiais e pelo mapeamento do país. Criado entre 1936 e 1938, ele juntou na mesma casa quem levanta os números da população e da economia (estatística) e quem mapeia o território brasileiro (geografia), exatamente a mistura que aparece nesta revista.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>Por que o Censo visita todos os domicílios em vez de entrevistar apenas uma amostra?</summary>
-          <p>Porque o Censo precisa gerar números confiáveis até para cidades bem pequenas e bairros específicos, coisa que uma pesquisa por amostra não consegue garantir com precisão. Além disso, o tamanho da população de cada município define decisões importantes, como quanto dinheiro constitucional vai para cada prefeitura.</p>
+          <p>Porque o Censo precisa gerar números confiáveis até para cidades pequenas e bairros específicos, coisa que uma pesquisa por amostra não garante com precisão. Além disso, a contagem oficial de moradores define decisões práticas, como a fatia de recursos constitucionais repassada para cada prefeitura.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>Se o morador não estiver em casa na visita do recenseador, fica fora da contagem?</summary>
-          <p>Normalmente não: o recenseador volta em outros horários e o IBGE costuma abrir opções extras, como responder por telefone ou internet, dependendo das regras daquela edição.</p>
+          <p>Normalmente não: o recenseador volta em horários diferentes e o IBGE costuma abrir canais extras, como responder por telefone ou internet, conforme as regras de cada edição.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>Que formato a pirâmide etária tende a assumir após a fase de barril?</summary>
-          <p>Se continuar nascendo pouca criança e as pessoas vivendo mais, a base segue afinando enquanto o topo ganha mais peso. O IBGE projeta que a população pare de crescer e comece a diminuir por volta de 2041, algo que já acontece em países como o Japão. Só vale lembrar que projeções mostram tendências e podem mudar conforme migrações e políticas públicas.</p>
+          <p>Se continuar nascendo pouca criança e as pessoas viverem mais, a base segue afinando enquanto o topo ganha peso. O IBGE projeta que a população brasileira chegue ao pico em 2041 e comece a diminuir a partir de 2042, caminho que já acontece em países como o Japão. Vale lembrar que projeções mostram tendências e podem mudar conforme migrações e políticas públicas.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>Um Índice de Gini igual a zero seria o cenário ideal?</summary>
-          <p>Nenhum país real tem Gini igual a zero, porque diferenças de idade, tempo de carreira e formação sempre geram alguma variação de renda. O índice mede o tamanho da desigualdade na divisão, mas não escolhe qual nível é justo ou aceitável, pois essa discussão é econômica e social.</p>
+          <p>Nenhum país real tem Gini igual a zero, porque diferenças de idade, tempo de trabalho e formação sempre geram alguma variação de renda. O índice mede quanta desigualdade existe na divisão, mas não define sozinho qual nível é justo ou aceitável, pois essa discussão passa por economia e escolhas sociais.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>Por que a média continua tão utilizada se pode distorcer a leitura?</summary>
-          <p>Porque é muito fácil de calcular e funciona super bem em conjuntos parecidos, como notas de uma sala ou alturas de um grupo. O problema não está na média em si, e sim em jogar ela sozinha quando os valores são muito concentrados (como salários e patrimônio) sem mostrar a mediana junto.</p>
+          <p>Porque é muito simples de calcular e funciona bem quando os valores são parecidos, como notas de uma turma ou alturas de um grupo. O problema aparece quando jogam a média sozinha em conjuntos muito concentrados (como salários e patrimônio) sem mostrar a mediana junto.</p>
         </details>
         <details class="pergunta-detalhe">
           <summary>É possível confiar em gráficos visualmente sofisticados?</summary>
-          <p>Gráfico bonito e dado certo são coisas independentes: um infográfico cheio de efeito pode estar com a escala cortada, enquanto um gráfico simples feito no caderno pode ser totalmente fiel. Sempre confira onde começa o eixo, as unidades e a fonte.</p>
+          <p>Gráfico bonito e dado certo são coisas separadas: um infográfico cheio de acabamento pode estar com o eixo cortado, enquanto um gráfico simples feito no caderno pode estar todo correto. Vale sempre checar onde começa a escala, as unidades e a fonte.</p>
         </details>
       </div>
     </section>
 
     <!-- =====================================================================
-         BLOCO 11 — GLOSSÁRIO
+         BLOCO 11 - GLOSSÁRIO
          ===================================================================== -->
     <section class="glossario" id="glossario" aria-labelledby="glossario-titulo">
       <p class="genero-etiqueta">Glossário</p>
@@ -1754,7 +1539,7 @@
         </div>
         <div>
           <dt>Per capita</dt>
-          <dd>Expressão em latim que quer dizer “por cabeça”. Divide-se o total pelo número de moradores ou habitantes para poder comparar grupos de tamanhos diferentes.</dd>
+          <dd>Expressão em latim que quer dizer “por cabeça”. A conta divide o total pelo número de moradores ou habitantes para conseguir comparar grupos de tamanhos diferentes.</dd>
         </div>
         <div>
           <dt>Pirâmide etária</dt>
@@ -1779,8 +1564,8 @@
       </dl>
     </section>
 
-   <!-- =====================================================================
-         BLOCO 11B — EXPEDIENTE
+    <!-- =====================================================================
+         BLOCO 11B - EXPEDIENTE
          ===================================================================== -->
     <section class="autores" id="autores" aria-labelledby="autores-titulo">
       <p class="genero-etiqueta">Expediente</p>
@@ -1790,30 +1575,24 @@
         <p class="box__selo">Licenciatura em Matemática · 2º período</p>
         <h3>Miguel Carpegiane Marques Farias</h3>
         <p>
-          Fazendo esta revista, deu para perceber na prática o quanto a Matemática ajuda a enxergar o que muita gente
-          passa batido quando lê uma notícia. Ao longo das matérias, a gente vê que um número solto quase nunca conta
-          a história inteira: a população do Brasil cresceu e mudou de cara, saindo daquela pirâmide antiga para um
-          formato de barril com cada vez mais idosos, e uma simples média salarial pode enganar fácil se alguém com
-          renda lá no alto entra na conta e puxa tudo para cima. É aí que faz diferença saber escolher a medida certa,
-          olhar a mediana junto com a média, entender como o Gini e o IDH mostram desigualdades que ficam escondidas e
-          até desconfiar de um gráfico com o eixo cortado ou com um desenho grande demais. No fim das contas, juntar os
-          dados do Censo com esses exemplos e simuladores mostra que fazer conta de gente não é só aplicar fórmula, mas
-          aprender a fazer as perguntas certas antes de aceitar qualquer número como verdade.
+          Trabalhando nesta edição, o que mais me chamou atenção foi como a Matemática muda de cara quando sai das
+          fórmulas soltas e entra em exemplos do dia a dia. Por já mexer com programação, fiquei com a parte de código
+          para colocar a revista no ar, tentando transformar conceitos como mediana, Gini e IDH em algo claro que o
+          leitor consiga testar direto na tela.
+        </p>
       </article>
 
       <article class="box">
         <p class="box__selo">Licenciatura em Matemática · 2º período</p>
         <h3>Juan Pablo de Lima Gomes</h3>
         <p>
-          O que mais fica de toda essa edição para mim é o cuidado na hora de ler qualquer número que aparece na internet
-          ou na TV. Muita gente bate o olho numa manchete com porcentagem alta ou num gráfico todo arrumado e já sai
-          compartilhando, sem reparar que dá para passar uma ideia bem errada usando só dados reais. Ao longo da
-          revista, deu para juntar vários desses alertas num lugar só: conferir o ano e a pesquisa do Censo antes de
-          comparar, desconfiar quando só falam da média sem mostrar a mediana ou o Gini, e checar sempre se a régua do
-          gráfico começa no zero ou se um desenho não cresceu para os dois lados enganando o olhar. No fim, o guia das
-          sete perguntas e os simuladores acabam resumindo bem a proposta do trabalho, porque mostram que ninguém precisa
-          ser especialista em estatística para parar uns segundos, olhar a fonte e entender o que o número realmente
-          está dizendo.
+          O que mais fica desta edição, para mim, é o cuidado ao ler um número que aparece na internet ou na TV. Muita
+          gente bate o olho numa manchete com porcentagem alta ou num gráfico bem arrumado e já sai compartilhando, sem
+          notar que dá para passar uma ideia errada usando só dados reais. Esta edição junta alguns alertas num lugar só:
+          o ano e a pesquisa que é preciso conferir antes de comparar, a média que aparece sem mediana nem Gini, a régua
+          do gráfico que não começa no zero, o desenho que cresce para os dois lados. O guia das sete perguntas resume bem
+          isso: ninguém precisa ser especialista para parar uns segundos, olhar a fonte e entender o que o número está
+          dizendo.
         </p>
       </article>
 
@@ -1821,15 +1600,13 @@
         <p class="box__selo">Licenciatura em Geografia · 6º período</p>
         <h3>Lívia Érica da Silva Nascimento</h3>
         <p>
-          Para quem vem da Geografia, juntar essas matérias mostra na prática que estatística não é só conta solta no
-          papel, ela desenha quem somos e onde vivemos. Quando a gente acompanha a história do Censo desde 1872 até os
-          dados de 2022, fica bem visível como o país mudou: a base da pirâmide encolheu, a população está envelhecendo
-          rápido e o retrato de um Brasil jovem já não vale do mesmo jeito em todo lugar, com estados e regiões
-          vivendo ritmos bem diferentes. O mesmo acontece quando olhamos para a renda e para o desenvolvimento humano. A
-          média nacional, o Gini e até o IDH ajudam a resumir o cenário, mas é só descendo para o mapa dos municípios e
-          comparando quem ganha pouco com quem está no topo que a desigualdade aparece por inteiro. No geral, o
-          trabalho todo aponta para uma coisa simples: por trás de cada barra, índice ou projeção, existem pessoas reais
-          ocupando territórios bem desiguais.
+          Para quem vem da Geografia, estas matérias mostram que estatística também desenha quem somos e onde vivemos.
+          Seguindo o Censo de 1872 até 2022, dá para ver o país mudar. A base da pirâmide encolheu, a população envelhece
+          rápido, e o retrato de um Brasil jovem já não vale do mesmo jeito em todo lugar, porque estados e regiões
+          envelhecem em ritmos bem diferentes. Com renda e desenvolvimento humano acontece igual. A média nacional, o
+          Gini e o IDH resumem o cenário, mas a desigualdade só aparece por inteiro quando a gente desce ao mapa dos
+          municípios e compara quem ganha pouco com quem está no topo. Atrás de cada barra e de cada índice, tem gente em
+          territórios muito desiguais.
         </p>
       </article>
 
@@ -1838,17 +1615,19 @@
         <div><dt>Disciplina</dt><dd>Produção de Texto</dd></div>
         <div><dt>Professor</dt><dd>Carlos Alberto de Negreiro</dd></div>
         <div><dt>Edição</dt><dd>Nº 1 · Outubro de 2026</dd></div>
-        <div><dt>Contato</dt><dd>
+        <div>
+          <dt>Contato</dt>
+          <dd>
             Miguel: <a href="mailto:miguel.carpegiane@escolar.ifrn.edu.br">miguel.carpegiane@escolar.ifrn.edu.br</a><br>
             Juan: <a href="mailto:juan.gomes@escolar.ifrn.edu.br">juan.gomes@escolar.ifrn.edu.br</a><br>
             Lívia: <a href="mailto:livia.erica@escolar.ifrn.edu.br">livia.erica@escolar.ifrn.edu.br</a>
           </dd>
-        </div></div>
+        </div>
       </dl>
     </section>
 
     <!-- =====================================================================
-         BLOCO 12 — NOTA SOBRE OS DADOS + REFERÊNCIAS (ABNT NBR 6023:2018)
+         BLOCO 12 - NOTA SOBRE OS DADOS + REFERÊNCIAS (ABNT NBR 6023:2018)
          ===================================================================== -->
     <section class="referencias" id="referencias" aria-labelledby="referencias-titulo">
       <p class="genero-etiqueta">Referências</p>
@@ -1858,10 +1637,13 @@
         <p class="box__selo">Nota sobre os dados</p>
         <h3>O que é real e o que é simulação didática</h3>
         <p>
-          São <strong>exemplos fictícios</strong>, criados só para ajudar a explicar: a festa das 90 balas, a sala dos
-          dez trabalhadores com o convidado de R$ 1.000.000, a crônica de Marta e Seu Alcides, Vila Exemplo, as Cidades A
-          e B e a situação do exercício final. Todo o resto (Censo de 1872, Censo 2022, nascimentos, fecundidade,
-          esperança de vida, renda, Gini, IDH e IDHM) veio das fontes oficiais e notícias listadas aqui embaixo.
+          São exemplos didáticos fictícios criados apenas para ilustrar os conceitos: a festa das 90
+balas, a sala dos dez trabalhadores com o visitante de R$ 1.000.000, a crônica de Marta e Seu
+Alcides, a simulação inicial da calculadora de IDH (0,86 / 0,70 / 0,75) e os cenários do
+exercício final. Todos os demais dados (Censo de 1872, Censo 2022 do Brasil, do Rio Grande
+do Norte, de Natal e de Viçosa, projeções demográficas, séries climáticas do INMET,
+rendimento, Gini, IDH e IDHM, além do mapa temático potiguar) vêm das fontes oficiais e
+publicações listadas abaixo.
         </p>
       </aside>
 
@@ -1880,27 +1662,40 @@
           ABDALA, Vitor. Brasil sobe cinco posições no ranking do IDH e está na 84ª colocação.
           <strong>Agência Brasil</strong>, Rio de Janeiro, 6 maio 2025. Reproduzido por CUT. Disponível em:
           <a href="https://www.cut.org.br/noticias/brasil-sobe-cinco-posicoes-no-ranking-do-idh-e-esta-na-84-colocacao-21e2/">https://www.cut.org.br/noticias/brasil-sobe-cinco-posicoes-no-ranking-do-idh-e-esta-na-84-colocacao-21e2/</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           AGÊNCIA GOV. <strong>Censo 2022: número de idosos na população do país cresceu 57,4% em 12 anos</strong>.
           Brasília, out. 2023. Disponível em:
           <a href="https://agenciagov.ebc.com.br/noticias/202310/censo-2022-numero-de-idosos-na-populacao-do-pais-cresceu-57-4-em-12-anos">https://agenciagov.ebc.com.br/noticias/202310/censo-2022-numero-de-idosos-na-populacao-do-pais-cresceu-57-4-em-12-anos</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>ABNT NBR 6023</strong>: informação e documentação:
           referências: elaboração. Rio de Janeiro: ABNT, 2018.
         </li>
         <li>
+          BARBOSA, Jane Roberta de Assis; PAZ, Diego Tenório da; DANTAS, Aldo. Regionalização e planejamento no Rio
+          Grande do Norte. <strong>Confins</strong>, n. 32, 2017. DOI: 10.4000/confins.12363. Disponível em:
+          <a href="https://journals.openedition.org/confins/12363">https://journals.openedition.org/confins/12363</a>.
+          Acesso em: out. 2026.
+        </li>
+        <li>
           CENSO 2022 mostra um Brasil com maior proporção de mulheres e mais velho. <strong>CNN Brasil</strong>, São Paulo, [s.d.].
           Disponível em:
           <a href="https://www.cnnbrasil.com.br/nacional/censo-2022-mostra-um-brasil-com-maior-proporcao-de-mulheres-e-mais-velho/">https://www.cnnbrasil.com.br/nacional/censo-2022-mostra-um-brasil-com-maior-proporcao-de-mulheres-e-mais-velho/</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           DIRECTORIA GERAL DE ESTATISTICA (Brasil). <strong>Recenseamento da população do Imperio do Brazil a que se procedeu no dia 1º de agosto de 1872</strong>.
-          Rio de Janeiro: Typographia de G. Leuzinger &amp; Filhos, 1873–1876. 12 v.
+          Rio de Janeiro: Typographia de G. Leuzinger &amp; Filhos, 1873–1876. 12 v. Disponível em:
+          <a href="https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&amp;id=225477">https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&amp;id=225477</a>.
+          Acesso em: out. 2026.
+        </li>
+        <li>
+          GEOONE. <strong>O novo mapa da ONU é realmente sem distorções?</strong> [s.d.]. Disponível em:
+          <a href="https://geoone.com.br/o-novo-mapa-da-onu-e-realmente-sem-distorcoes/">https://geoone.com.br/o-novo-mapa-da-onu-e-realmente-sem-distorcoes/</a>.
+          Acesso em: out. 2026.
         </li>
         <li>
           GINI, Corrado. <strong>Variabilità e mutabilità</strong>: contributo allo studio delle distribuzioni e delle
@@ -1911,84 +1706,90 @@
           Rio de Janeiro: Intrínseca, 2016. 160 p. ISBN 978-85-8057-952-9.
         </li>
         <li>
-          IBGE: renda per capita bate recorde em 2025, mas desigualdade sobe. <strong>Viva</strong>, 8 maio 2026. Disponível em:
-          <a href="https://viva.com.br/noticias/ibge-renda-per-capita-bate-recorde-em-2025-mas-desigualdade-sobe.html">https://viva.com.br/noticias/ibge-renda-per-capita-bate-recorde-em-2025-mas-desigualdade-sobe.html</a>.
-          Acesso em: 20 nov. 2026.
-        </li>
-        <li>
           INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). <strong>Anuário Estatístico do Brasil 2024</strong>:
           tabela de população residente por idade, 1872–2010 (arquivo s2t1101). Rio de Janeiro: IBGE, 2024. Disponível em:
           <a href="https://anuario.ibge.gov.br/images/aeb/2024/s2/2_pdf/s2t1101.pdf">https://anuario.ibge.gov.br/images/aeb/2024/s2/2_pdf/s2t1101.pdf</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Censo 2022: o retrato atualizado do Brasil</strong>. IBGE Educa Jovens, [s.d.]. Disponível em:
           <a href="https://educa.ibge.gov.br/jovens/conheca-o-brasil/populacao/22005-censo-2022-o-retrato-atualizado-do-brasil.html">https://educa.ibge.gov.br/jovens/conheca-o-brasil/populacao/22005-censo-2022-o-retrato-atualizado-do-brasil.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Censo Demográfico 2022: população por idade e sexo: resultados do universo: Rio Grande do Sul</strong>.
           Rio de Janeiro: IBGE, 2023. Disponível em:
           <a href="https://biblioteca.ibge.gov.br/visualizacao/periodicos/3102/cd_2022_populacao_idade_sexo_rs.pdf">https://biblioteca.ibge.gov.br/visualizacao/periodicos/3102/cd_2022_populacao_idade_sexo_rs.pdf</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Em 150 anos, conheça a história que o Censo conta</strong>. Agência de Notícias IBGE,
           Rio de Janeiro, 25 abr. 2022. Disponível em:
           <a href="https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/33495-em-150-anos-conheca-a-historia-que-o-censo-conta.html">https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/33495-em-150-anos-conheca-a-historia-que-o-censo-conta.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Estatísticas do Registro Civil 2022</strong>. Rio de Janeiro: IBGE, 2024. Disponível em:
           <a href="https://biblioteca.ibge.gov.br/visualizacao/periodicos/135/rc_2022_v49_informativo.pdf">https://biblioteca.ibge.gov.br/visualizacao/periodicos/135/rc_2022_v49_informativo.pdf</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
+        </li>
+        <li>
+          ______. <strong>IBGE Cidades</strong>. Rio de Janeiro: IBGE, [s.d.]. Disponível em:
+          <a href="https://cidades.ibge.gov.br/">https://cidades.ibge.gov.br/</a>.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>População do país vai parar de crescer em 2041</strong>. Agência de Notícias IBGE,
           Rio de Janeiro, 22 ago. 2024. Disponível em:
           <a href="https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/41065-populacao-do-pais-vai-parar-de-crescer-em-2042.html">https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/41065-populacao-do-pais-vai-parar-de-crescer-em-2042.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Rendimento de todas as fontes 2024</strong>: Pesquisa Nacional por Amostra de Domicílios Contínua
           (informativo). Rio de Janeiro: IBGE, 2025. Disponível em:
           <a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv102174_informativo.pdf">https://biblioteca.ibge.gov.br/visualizacao/livros/liv102174_informativo.pdf</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           ______. <strong>Tábuas de mortalidade</strong>. Rio de Janeiro: IBGE, [s.d.]. Disponível em:
           <a href="https://www.ibge.gov.br/estatisticas/sociais/saude/9126-tabuas-de-mortalidade.html">https://www.ibge.gov.br/estatisticas/sociais/saude/9126-tabuas-de-mortalidade.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
+        </li>
+        <li>
+          INSTITUTO NACIONAL DE METEOROLOGIA (INMET). <strong>Normais Climatológicas do Brasil (1991–2020)</strong>.
+          Brasília: INMET, [s.d.]. Disponível em:
+          <a href="https://clima.inmet.gov.br/NormaisClimatologicas">https://clima.inmet.gov.br/NormaisClimatologicas</a>.
+          Acesso em: out. 2026.
         </li>
         <li>
           JANSEN, Roberta. O Censo do Império: levantamento de 1872, o único a registrar população escrava, está
           disponível on-line pela primeira vez. <strong>O Globo</strong>, Rio de Janeiro, 12 jan. 2013. Disponível em:
           <a href="https://documentacao.socioambiental.org/noticias/anexo_noticia/23871_20130114_122131.pdf">https://documentacao.socioambiental.org/noticias/anexo_noticia/23871_20130114_122131.pdf</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           POPULAÇÃO do Brasil passa de 203 milhões, mostra Censo 2022. <strong>O Povo</strong>, Fortaleza, 28 jun. 2023.
           Disponível em:
           <a href="https://www.opovo.com.br/noticias/economia/2023/06/28/populacao-do-brasil-passa-de-203-milhoes-mostra-censo-2022.html">https://www.opovo.com.br/noticias/economia/2023/06/28/populacao-do-brasil-passa-de-203-milhoes-mostra-censo-2022.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           PROGRAMA DAS NAÇÕES UNIDAS PARA O DESENVOLVIMENTO (PNUD); INSTITUTO DE PESQUISA ECONÔMICA APLICADA (IPEA);
           FUNDAÇÃO JOÃO PINHEIRO (FJP). <strong>Atlas do Desenvolvimento Humano no Brasil 2013</strong>. Brasília: PNUD, 2013.
           Disponível em: <a href="http://atlasbrasil.org.br/2013/pt/">http://atlasbrasil.org.br/2013/pt/</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           RENDA do brasileiro bate recorde em 2025, aponta IBGE. <strong>Correio Braziliense</strong>, Brasília, 8 maio 2026.
           Disponível em:
           <a href="https://www.correiobraziliense.com.br/economia/2026/05/7415178-renda-do-brasileiro-bate-recorde-em-2025-aponta-ibge.html">https://www.correiobraziliense.com.br/economia/2026/05/7415178-renda-do-brasileiro-bate-recorde-em-2025-aponta-ibge.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           RENDA dos 10% mais ricos é 13,4 vezes maior que dos 40% mais pobres. <strong>Diario de Pernambuco</strong>, Recife,
           maio 2025. Disponível em:
           <a href="https://www.diariodepernambuco.com.br/acervo/2025/05/amp/3893243-renda-dos-10-mais-ricos-e-134-vezes-maior-que-dos-40-mais-pobres.html">https://www.diariodepernambuco.com.br/acervo/2025/05/amp/3893243-renda-dos-10-mais-ricos-e-134-vezes-maior-que-dos-40-mais-pobres.html</a>.
-          Acesso em: 20 nov. 2026.
+          Acesso em: out. 2026.
         </li>
         <li>
           TUFTE, Edward R. <strong>The visual display of quantitative information</strong>. 2. ed. Cheshire: Graphics Press, 2001.
@@ -1996,14 +1797,14 @@
         <li>
           UNITED NATIONS DEVELOPMENT PROGRAMME. <strong>Human Development Report 2025</strong>: a matter of choice:
           people and possibilities in the age of AI. New York: UNDP, 2025. Disponível em:
-          <a href="https://hdr.undp.org/content/human-development-report-2025">https://hdr.undp.org/content/human-development-report-2025</a>. Acesso em: 20 nov. 2026.
+          <a href="https://hdr.undp.org/content/human-development-report-2025">https://hdr.undp.org/content/human-development-report-2025</a>. Acesso em: out. 2026.
         </li>
       </ul>
 
     </section>
 
-<!-- =====================================================================
-         BLOCO 12B — CARTAS À REDAÇÃO (AVALIAÇÃO E SUGESTÕES)
+    <!-- =====================================================================
+         BLOCO 12B - CARTAS À REDAÇÃO (AVALIAÇÃO E SUGESTÕES)
          ===================================================================== -->
     <section class="cartas sem-impressao" id="cartas" aria-labelledby="cartas-titulo">
       <p class="genero-etiqueta">Cartas à redação</p>
@@ -2051,7 +1852,7 @@
         <ul id="cartas-lista" class="cartas__lista"></ul>
       </div>
 
-<p class="box__nota">
+      <p class="box__nota">
         Sua avaliação e sugestão são enviadas diretamente para a equipe editorial e ficam registradas neste navegador apenas para sua conferência.
       </p>
     </section>
@@ -2059,7 +1860,7 @@
   </main>
 
   <!-- =====================================================================
-       BLOCO 13 — RODAPÉ
+       BLOCO 13 - RODAPÉ
        ===================================================================== -->
   <footer class="rodape">
     <p class="rodape__marca">Conta de Gente</p>
@@ -2071,8 +1872,8 @@
       Por Miguel Carpegiane, Juan Pablo e Lívia Érica.
     </p>
     <p class="rodape__nota">
-      Publicação de fins educativos. Os números oficiais foram conferidos nas fontes indicadas em 20 de novembro de
-      2026; os exemplos didáticos e a crônica estão identificados ao longo da edição.
+      Publicação de fins educativos. Os números oficiais foram conferidos nas fontes indicadas em outubro de 2026; os
+      exemplos didáticos e a crônica estão identificados ao longo da edição.
     </p>
 
     <div class="rodape__botoes sem-impressao">
