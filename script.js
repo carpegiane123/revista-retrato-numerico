@@ -1,19 +1,10 @@
 (function () {
   "use strict";
 
-  /* ======================================================================
-     0. AJUDANTES
-     ====================================================================== */
-
-  /** Atalho para achar um elemento pelo id. */
   const $ = (id) => document.getElementById(id);
-
-  /** Atalho para achar vários elementos por seletor CSS. */
   const $$ = (seletor, raiz) => Array.from((raiz || document).querySelectorAll(seletor));
-
   const SVG_NS = "http://www.w3.org/2000/svg";
 
-  /** Cria um elemento SVG com atributos (ex.: criarSvg("rect", {x: 10, width: 50})). */
   function criarSvg(nome, atributos, texto) {
     const el = document.createElementNS(SVG_NS, nome);
     Object.keys(atributos || {}).forEach((k) => el.setAttribute(k, atributos[k]));
@@ -21,11 +12,9 @@
     return el;
   }
 
-  /** O leitor pediu menos animação no sistema? */
   const prefereMenosMovimento = () =>
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /** Número no padrão brasileiro: 1234.5 → "1.234,5". */
   function numero(valor, casas) {
     return Number(valor).toLocaleString("pt-BR", {
       minimumFractionDigits: casas || 0,
@@ -33,12 +22,10 @@
     });
   }
 
-  /** Dinheiro: 93000 → "R$ 93.000". */
   function reais(valor) {
     return "R$ " + numero(Math.round(valor), 0);
   }
 
-  /** Dinheiro em forma curta para caber embaixo das barras: 1400 → "1,4 mil"; 1000000 → "1 mi". */
   function reaisCurto(valor) {
     const v = Math.round(valor);
     if (v >= 1e9) return "R$ " + numero(v / 1e9, v % 1e9 === 0 ? 0 : 1) + " bi";
@@ -48,23 +35,16 @@
     return "R$ " + v;
   }
 
-  /** Mantém um número dentro de um intervalo. */
   const limitar = (v, min, max) => Math.min(max, Math.max(min, v));
 
-  /** Mediana de uma lista de números (o valor do meio da fila ordenada). */
   function mediana(lista) {
     const o = lista.slice().sort((a, b) => a - b);
     const m = Math.floor(o.length / 2);
     return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
   }
 
-  /** Média comum. */
   const media = (lista) => lista.reduce((s, x) => s + x, 0) / lista.length;
 
-  /**
-   * Anima uma lista de números de "de" até "para".
-   * A cada quadro chama aoMudar(listaAtual). Devolve uma função que cancela a animação.
-   */
   function animar(de, para, duracao, aoMudar, aoTerminar) {
     if (prefereMenosMovimento() || duracao <= 0) {
       aoMudar(para.slice());
@@ -75,7 +55,7 @@
     let id = 0;
     function passo(agora) {
       const t = limitar((agora - inicio) / duracao, 0, 1);
-      const suave = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // começa e termina devagar
+      const suave = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       aoMudar(de.map((v, i) => v + (para[i] - v) * suave));
       if (t < 1) id = requestAnimationFrame(passo);
       else if (aoTerminar) aoTerminar();
@@ -84,19 +64,13 @@
     return function () { cancelAnimationFrame(id); };
   }
 
-  /** Lê/escreve no armazenamento do navegador sem quebrar se ele estiver bloqueado. */
   const guardar = {
     ler(chave) { try { return window.localStorage.getItem(chave); } catch (e) { return null; } },
-    gravar(chave, valor) { try { window.localStorage.setItem(chave, valor); } catch (e) { /* tudo bem */ } },
+    gravar(chave, valor) { try { window.localStorage.setItem(chave, valor); } catch (e) {} },
   };
 
-
-  /* ======================================================================
-     1. FERRAMENTAS DE LEITURA
-     ====================================================================== */
   const raiz = document.documentElement;
 
-  /* ---- Tema claro/escuro ---- */
   function temaAtual() {
     const marcado = raiz.getAttribute("data-tema");
     if (marcado === "claro" || marcado === "escuro") return marcado;
@@ -119,7 +93,6 @@
     if (botao) botao.addEventListener("click", () => aplicarTema(temaAtual() === "escuro" ? "claro" : "escuro", true));
   }
 
-/* ---- Tamanho da letra ---- */
   const ESCALAS = [0.85, 0.9, 1, 1.1, 1.2, 1.3, 1.4];
   let escala = 1;
 
@@ -141,7 +114,6 @@
     if (menos) menos.disabled = idx <= 0;
     if (mais) mais.disabled = idx >= ESCALAS.length - 1;
 
-    // Mostra a porcentagem atual (100% = tamanho normal) no botão do meio.
     const pct = Math.round(escala * 100);
     if (valor) {
       valor.textContent = pct + "%";
@@ -181,9 +153,6 @@
     if (valor) valor.addEventListener("click", () => aplicarEscala(1, true));
   }
 
- /* ---- Imprimir / salvar em PDF ---- */
-  // Antes de imprimir, abrimos todas as respostas (<details>) e colocamos no tema claro para o PDF sair legível.
-  // Depois de imprimir, fechamos de novo as respostas e voltamos para o tema que estava antes.
   let detalhesFechados = [];
   let temaAntesImprimir = null;
 
@@ -195,6 +164,7 @@
     }
     raiz.setAttribute("data-tema", "claro");
   }
+
   function restaurarDetalhes() {
     detalhesFechados.forEach((d) => { d.open = false; });
     detalhesFechados = [];
@@ -212,7 +182,6 @@
     });
     window.addEventListener("beforeprint", abrirDetalhesParaImprimir);
     window.addEventListener("afterprint", restaurarDetalhes);
-    // Safari antigo não dispara beforeprint/afterprint: esta é a alternativa.
     if (window.matchMedia) {
       const consulta = window.matchMedia("print");
       const aoMudar = (e) => (e.matches ? abrirDetalhesParaImprimir() : restaurarDetalhes());
@@ -220,8 +189,7 @@
       else if (consulta.addListener) consulta.addListener(aoMudar);
     }
   }
-  
-  /* ---- Voltar ao topo ---- */
+
   function iniciarTopo() {
     const b = $("btn-topo");
     if (!b) return;
@@ -233,10 +201,6 @@
     });
   }
 
-
-  /* ======================================================================
-     2. BARRA DE PROGRESSO E MENU
-     ====================================================================== */
   function iniciarProgresso() {
     const barra = $("barra-progresso");
     let espera = false;
@@ -258,7 +222,6 @@
     atualizar();
   }
 
-  /** Destaca no menu a seção que o leitor está lendo. */
   function iniciarMenu() {
     const menu = $("menu-secoes");
     if (!menu || !("IntersectionObserver" in window)) return;
@@ -275,7 +238,6 @@
         a.classList.toggle("ativo", ativo);
         if (ativo) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      // deixa o link ativo visível se o menu estiver rolando na horizontal
       const lista = link && link.closest("ul");
       if (lista && lista.scrollWidth > lista.clientWidth) {
         const alvoX = link.offsetLeft - lista.clientWidth / 2 + link.clientWidth / 2;
@@ -286,7 +248,6 @@
     const visiveis = new Set();
     const obs = new IntersectionObserver((entradas) => {
       entradas.forEach((e) => { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
-      // fica com a seção visível que aparece mais acima na tela
       let melhor = null, topo = Infinity;
       visiveis.forEach((el) => {
         const t = Math.abs(el.getBoundingClientRect().top);
@@ -298,25 +259,11 @@
     mapa.forEach((_, alvo) => obs.observe(alvo));
   }
 
-
-  /* ======================================================================
-     3. MÃO NA MASSA 1 — PIRÂMIDE ETÁRIA
-     ======================================================================
-     Os dados ficam em PIRAMIDE. Cada ano tem 17 valores: a porcentagem da população
-     (homens + mulheres) em cada faixa de 5 anos: 0–4, 5–9, ..., 75–79 e 80 ou mais.
-     Para trocar por números exatos do IBGE: coloquem aqui 17 números por ano
-     (a soma deve dar 100) e o desenho e os indicadores se atualizam sozinhos. */
   const FAIXAS = ["0–4", "5–9", "10–14", "15–19", "20–24", "25–29", "30–34", "35–39", "40–44",
                   "45–49", "50–54", "55–59", "60–64", "65–69", "70–74", "75–79", "80+"];
 
-  /**
-   * Transforma as faixas publicadas pelo IBGE (0–4, 5–9, 10–14, 15–19, 20–24, 25–29 de 5 em 5
-   * e depois 30–39, 40–49, 50–59, 60–69 e 70+) em 17 faixas de 5 anos, dividindo cada faixa
-   * de 10 anos em duas partes (parte da faixa mais nova um pouco maior, como é na vida real).
-   * A porcentagem é calculada em cima do total das pessoas com idade declarada.
-   */
+  // Nos censos antigos (30-39, 40-49, 50-59, 60-69 e 70+), reparte os grupos decenais em faixas quinquenais aproximadas.
   function dezEmCinco(censo) {
-    // censo = [0-4, 5-9, 10-14, 15-19, 20-24, 25-29, 30-39, 40-49, 50-59, 60-69, 70+] (em milhares)
     const [a, b, c, d, e, f, g30, g40, g50, g60, g70] = censo;
     const div = (t, p) => [t * p, t * (1 - p)];
     const faixas = [a, b, c, d, e, f]
@@ -328,28 +275,19 @@
 
   const PIRAMIDE = {
     anos: [1950, 1980, 2000, 2022, 2040],
-
-    // Censos (Anuário Estatístico do Brasil 2024, tabela 2.1.1.1) — milhares de pessoas, ambos os sexos.
+    // Censos 1950, 1980, 2000: Anuário Estatístico do Brasil 2024, tab. 2.1.1.1 (milhares, ambos os sexos).
     1950: dezEmCinco([8370.9, 7015.5, 6308.6, 5502.3, 4991.1, 4132.3, 6286.1, 4365.4, 2650.3, 1451.5, 753.9]),
     1980: dezEmCinco([16423.7, 14773.7, 14263.3, 13576.0, 11513.2, 9442.2, 14039.1, 10377.3, 7250.1, 4474.5, 2741.5]),
     2000: dezEmCinco([16375.7, 16542.3, 17348.1, 17939.8, 16141.5, 13849.7, 25290.5, 19268.2, 12507.3, 8182.0, 6354.0]),
-
-    // 2022: ajustado aos indicadores do Censo (0–14: 19,8% · 15–64: 69,3% · 65+: 10,9% · mediana ≈ 35 anos).
+    // Censo 2022: 0-14 (19,8%), 15-64 (69,3%), 65+ (10,9%), mediana ~35 anos.
     2022: [5.9, 6.5, 7.4, 6.8, 7.1, 7.5, 8.1, 8.3, 8.2, 7.1, 6.0, 5.3, 4.9, 3.8, 2.8, 1.9, 2.4],
-
-    // 2040 (projeção): ajustado a 60+ = 25,1% · 70+ = 11,5% · 80+ = 4,2% (Projeções IBGE, revisão 2024).
-    // A parte de 0 a 14 anos (15,5%) e o formato de cada barra são estimativas didáticas.
+    // Projeção 2040 (IBGE rev. 2024): 60+ = 25,1%, 70+ = 11,5%, 80+ = 4,2%; base 0-14 estimada em 15,5%.
     2040: [4.9, 5.2, 5.4, 5.6, 5.8, 6.2, 6.7, 7.1, 7.4, 7.3, 6.9, 6.4, 7.3, 6.3, 4.3, 3.0, 4.2],
   };
 
-  /**
-   * Razão de sexo aproximada: homens para cada 100 mulheres em cada faixa.
-   * Âncoras reais do Censo 2022: 103,5 em 0–4; mais homens até 24 anos; mais mulheres a partir
-   * de 25; 75,9 entre os 65+; cerca de metade entre 90 e 94 anos. O resto é interpolação.
-   */
+  // Razão de sexo aproximada (homens por 100 mulheres) ancorada no Censo 2022.
   const RAZAO_SEXO = [103.5, 103.2, 102.8, 102, 100.5, 98, 96, 95, 94, 92.5, 91, 88.5, 86, 82, 77, 70, 58];
 
-  /** Divide cada faixa entre homens e mulheres. Devolve { h: [17], m: [17] } em % do total. */
   function dividirPorSexo(pct) {
     const h = [], m = [];
     pct.forEach((p, i) => {
@@ -360,11 +298,9 @@
     return { h, m };
   }
 
-  /** Calcula os indicadores de um ano: % de 0–14, % de 65+ e idade mediana. */
   function indicadoresPiramide(pct) {
     const jovens = pct[0] + pct[1] + pct[2];
     const idosos = pct[13] + pct[14] + pct[15] + pct[16];
-    // mediana: onde a soma acumulada passa de 50%, dentro da faixa de 5 anos (interpolação)
     let acum = 0, med = 80;
     for (let i = 0; i < pct.length; i++) {
       if (acum + pct[i] >= 50) { med = i * 5 + ((50 - acum) / pct[i]) * 5; break; }
@@ -374,29 +310,26 @@
   }
 
   const TEXTOS_PIRAMIDE = {
-    1950: "Em 1950 o desenho parece uma pirâmide de verdade: base larguíssima (muitas crianças) e topo fininho (poucos idosos). Quase metade do país era criança e adolescente.",
-    1980: "Em 1980 a base ainda é larga, mas as barras de baixo já deixam de crescer tanto: as famílias começavam a ter menos filhos. A “pirâmide” ainda está de pé.",
-    2000: "Em 2000 a base encolheu e o meio engordou. Quem nasceu nos anos de muitos bebês virou jovem e adulto, e o desenho começa a parecer uma torre.",
-    2022: "Em 2022, o Censo mostra o “barril”: as barras do meio são as maiores e a base ficou mais estreita. Pela primeira vez, as crianças de 0 a 14 anos são menos de 20% da população.",
-    2040: "Em 2040 (uma projeção, não uma contagem), o topo engorda de verdade: os idosos aparecem em quantidade e a base fica ainda mais estreita. É o Brasil que está chegando.",
+    1950: "Em 1950, o perfil apresenta base muito aberta e vértice estreito: mais de quatro em cada dez brasileiros tinham até 14 anos.",
+    1980: "Em 1980, a base continua ampla, mas perde ímpeto nas primeiras idades com a queda gradual da fecundidade.",
+    2000: "Em 2000, o estreitamento infantil e o avanço das coortes jovens alargam a faixa intermediária, aproximando o desenho de uma coluna.",
+    2022: "No Censo 2022, predomina o contorno de barril: pela primeira vez, crianças e adolescentes de 0 a 14 anos somam menos de 20% do país.",
+    2040: "Na projeção para 2040, o topo concentra parcela bem maior da população e a base segue encolhendo com a redução dos nascimentos.",
   };
 
   function iniciarPiramide() {
     const svg = $("pir-svg"), slider = $("pir-ano");
     if (!svg || !slider) return;
 
-    // ---- medidas do desenho (o SVG tem viewBox 640 × 420) ----
-    const centro = 320, vao = 26;                 // metade do espaço central onde ficam os números das idades
+    const centro = 320, vao = 26;
     const topoY = 38, passoY = 20.5, altBarra = 17;
-    const escalaX = 31;                           // pixels por 1% da população
+    const escalaX = 31;
     const xHomem = centro - vao, xMulher = centro + vao;
 
-    // limpa e desenha o que não muda
     $$(".pir-fixo", svg).forEach((n) => n.remove());
     const fixo = criarSvg("g", { class: "pir-fixo", "aria-hidden": "true" });
     svg.appendChild(fixo);
 
-    // linhas de grade e números de porcentagem (2%, 4%, 6%, 8%)
     [2, 4, 6, 8].forEach((p) => {
       const dx = p * escalaX;
       const yBase = topoY + FAIXAS.length * passoY;
@@ -408,7 +341,6 @@
     fixo.appendChild(criarSvg("text", { class: "pir-lado pir-lado--homem", x: xHomem, y: 20, "text-anchor": "end" }, "Homens"));
     fixo.appendChild(criarSvg("text", { class: "pir-lado pir-lado--mulher", x: xMulher, y: 20, "text-anchor": "start" }, "Mulheres"));
 
-    // barras e números das idades (de baixo para cima: 0–4 fica embaixo)
     const barrasH = [], barrasM = [];
     const grupo = criarSvg("g", { class: "pir-barras" });
     svg.appendChild(grupo);
@@ -423,9 +355,8 @@
       fixo.appendChild(criarSvg("text", { class: "pir-rotulo", x: centro, y: y + altBarra - 4, "text-anchor": "middle" }, faixa));
     });
 
-    // ---- estado ----
     let indiceAtual = parseInt(slider.value, 10);
-    let valoresAtuais = null;   // 34 números: 17 homens + 17 mulheres (em %)
+    let valoresAtuais = null;
     let cancelar = function () {};
     let timer = null;
 
@@ -442,7 +373,6 @@
         barrasH[i].setAttribute("x", (xHomem - w).toFixed(2));
         barrasM[i].setAttribute("width", wm.toFixed(2));
       }
-      // textos de acessibilidade: só no fim da animação, para não pesar
       if (indice != null) {
         const ano = PIRAMIDE.anos[indice];
         const alvo = valoresDoAno(indice);
@@ -473,14 +403,12 @@
       slider.value = String(indice);
       atualizarTextos(indice);
       const alvo = valoresDoAno(indice);
-      if (!valoresAtuais) valoresAtuais = alvo.map(() => 0);   // primeira vez: as barras "crescem" do zero
+      if (!valoresAtuais) valoresAtuais = alvo.map(() => 0);
       cancelar = animar(valoresAtuais, alvo, duracao, (v) => { valoresAtuais = v; desenhar(v, null); }, () => {
         valoresAtuais = alvo; desenhar(alvo, indice);
       });
     }
 
-    
-    // ---- animação "Tocar" ----
     const botaoPlay = $("pir-play");
     function parar() {
       if (timer) { clearInterval(timer); timer = null; }
@@ -511,23 +439,18 @@
     irPara(indiceAtual, 700);
   }
 
-/* ======================================================================
-     EXTRA — ONDE VOCÊ ESTÁ NA PIRÂMIDE?
-     Usa os mesmos dados da pirâmide (PIRAMIDE[2022] e PIRAMIDE[1980]).
-     ====================================================================== */
   function iniciarPosicao() {
     const campo = $("pos-idade");
     if (!campo) return;
-    const TOTAL_2022_MILHOES = 203.1; // Censo 2022: cerca de 203,1 milhões de pessoas
+    const TOTAL_2022_MILHOES = 203.1;
     const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
 
-    /** Calcula % mais novos, % com a mesma idade e % mais velhos sem sobreposição. */
     function distribuicao(pct, idade) {
       const i = Math.min(Math.floor(idade / 5), pct.length - 1);
       const antes = pct.slice(0, i).reduce((s, x) => s + x, 0);
       let mesma, novos;
       if (i === pct.length - 1) {
-        mesma = pct[i] / 25; // faixa 80+ distribuída ao longo de ~25 anos
+        mesma = pct[i] / 25;
         novos = antes + mesma * limitar(idade - 80, 0, 24);
       } else {
         mesma = pct[i] / 5;
@@ -541,7 +464,7 @@
       const idade = Math.floor(Number(campo.value));
       if (campo.value === "" || !isFinite(idade) || idade < 0 || idade > 110) {
         set("pos-novos", "—"); set("pos-velhos", "—"); set("pos-mesma", "—");
-        set("pos-texto", "Digite uma idade entre 0 e 110 anos para ver o resultado.");
+        set("pos-texto", "Informe uma idade entre 0 e 110 anos para calcular as faixas aproximadas.");
         return;
       }
 
@@ -556,23 +479,20 @@
         " (" + numero(d22.mesma, 1) + "%)");
 
       const posicao = idade === 35
-        ? "exatamente no “meio da fila”"
-        : (idade > 35 ? "acima" : "abaixo") + " do “meio da fila”";
+        ? "exatamente na idade mediana nacional"
+        : (idade > 35 ? "acima" : "abaixo") + " da idade mediana nacional";
 
       set("pos-texto",
-        "Com " + idade + (idade === 1 ? " ano" : " anos") + ", você está " + posicao +
-        " do Brasil, que em 2022 ficava nos 35 anos. Em 1980, quem tinha essa idade encontrava cerca de " +
-        numero(d80.novos, 0) + "% dos brasileiros mais novos que ele; em 2022, esse grupo passou para cerca de " +
-        numero(d22.novos, 0) + "%. Quanto maior o salto, mais o país envelheceu.");
+        "Com " + idade + (idade === 1 ? " ano" : " anos") + ", você fica " + posicao +
+        " de 2022 (35 anos). Em 1980, quem tinha essa mesma idade encontrava cerca de " +
+        numero(d80.novos, 0) + "% da população mais jovem; em 2022, essa parcela passou para cerca de " +
+        numero(d22.novos, 0) + "%.");
     }
 
     campo.addEventListener("input", atualizar);
     atualizar();
   }
-  
-  /* ======================================================================
-     4. MÃO NA MASSA 2 — O BILIONÁRIO ENTRA NA SALA
-     ====================================================================== */
+
   function iniciarSala() {
     const palco = $("sala-palco");
     if (!palco) return;
@@ -582,17 +502,16 @@
     if (!base.length) return;
 
     const campo = $("bil-renda"), deslizante = $("bil-renda-range");
-    let convidado = null;   // renda do convidado, ou null se ele não está na sala
+    let convidado = null;
 
     const RENDA_PADRAO = 1000000;
     const MIN = deslizante ? parseFloat(deslizante.getAttribute("data-min")) || 1000 : 1000;
     const MAX = deslizante ? parseFloat(deslizante.getAttribute("data-max")) || 1e10 : 1e10;
 
-    // O deslizante usa "escala de zeros": cada passo multiplica o valor, senão R$ 1.000 e R$ 10 bilhões não caberiam juntos.
+    // Escala logarítmica no slider para comportar de R$ 1 mil a R$ 10 bilhões.
     const deslizanteParaValor = (p) => MIN * Math.pow(MAX / MIN, p / 100);
     const valorParaDeslizante = (v) => (Math.log(limitar(v, MIN, MAX) / MIN) / Math.log(MAX / MIN)) * 100;
 
-    /** Arredonda para 2 algarismos "importantes" (1.234.567 → 1.200.000) para o campo não ficar com números feios. */
     function arredondar(v) {
       if (v < 100) return Math.round(v);
       const potencia = Math.pow(10, Math.floor(Math.log10(v)) - 1);
@@ -627,7 +546,6 @@
         (convidado == null ? "Há " + base.length + " trabalhadores." :
           "Há " + base.length + " trabalhadores e um convidado que ganha " + reais(convidado) + " por mês."));
 
-      // números da sala
       const mediaAgora = media(todos), medianaAgora = mediana(todos);
       const mediaAntes = media(base), medianaAntes = mediana(base);
       const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
@@ -635,21 +553,19 @@
       set("sala-mediana", reais(medianaAgora));
 
       if (convidado == null) {
-        set("sala-texto", "Só há os " + base.length + " trabalhadores na sala. Média (" + reais(mediaAntes) +
-          ") e mediana (" + reais(medianaAntes) + ") são iguais, porque ninguém está muito longe dos outros.");
+        set("sala-texto", "Com apenas os " + base.length + " trabalhadores, média (" + reais(mediaAntes) +
+          ") e mediana (" + reais(medianaAntes) + ") coincidem porque a distribuição é simétrica.");
       } else {
         const vezesMedia = mediaAgora / mediaAntes;
         const subiuMediana = medianaAgora - medianaAntes;
         set("sala-texto",
-          "O convidado entrou! A média pulou de " + reais(mediaAntes) + " para " + reais(mediaAgora) +
-          " (" + numero(vezesMedia, vezesMedia >= 10 ? 0 : 1) + " vezes maior), um valor que nenhum trabalhador recebe. " +
-          "A mediana foi de " + reais(medianaAntes) + " para " + reais(medianaAgora) +
-          (subiuMediana > 0 ? ": subiu só " + reais(subiuMediana) + "." : ".") +
-          " Quem está no meio da fila quase não sentiu a chegada dele.");
+          "Com o décimo primeiro integrante, a média salta de " + reais(mediaAntes) + " para " + reais(mediaAgora) +
+          " (" + numero(vezesMedia, vezesMedia >= 10 ? 0 : 1) + " vezes maior), patamar distante dos dez salários iniciais. " +
+          "A mediana passa de " + reais(medianaAntes) + " para " + reais(medianaAgora) +
+          (subiuMediana > 0 ? " (alta de apenas " + reais(subiuMediana) + ")." : " (sem alteração)."));
       }
     }
 
-    // sincroniza campo e deslizante
     function doCampoParaDeslizante() {
       if (deslizante) deslizante.value = String(Math.round(valorParaDeslizante(rendaDoCampo())));
     }
@@ -678,18 +594,12 @@
     desenhar();
   }
 
-
-  /* ======================================================================
-     5. MÃO NA MASSA 3 — O BOLO E O ÍNDICE DE GINI
-     ======================================================================
-     Modelo simples: a curva de Lorenz L(p) = p^k, que tem Gini = (k − 1) / (k + 1).
-     Então, dado o Gini G, usamos k = (1 + G) / (1 − G). A fatia da criança i
-     (da mais pobre para a mais rica) é L(i/n) − L((i−1)/n). */
+  // Modelo via curva de Lorenz L(p) = p^k, com k = (1 + G) / (1 - G).
   function iniciarBolo() {
     const palco = $("bolo-palco"), slider = $("gini-slider");
     if (!palco || !slider) return;
     const n = parseInt(palco.getAttribute("data-fatias"), 10) || 10;
-    const ESCALA_MAX_FATIA = 0.65;   // fatia de 65% do bolo = barra cheia (assim dá para comparar valores diferentes de Gini)
+    const ESCALA_MAX_FATIA = 0.65;
 
     function fatias(gini) {
       const g = limitar(gini, 0, 0.95);
@@ -702,7 +612,6 @@
 
     function desenhar(gini) {
       const lista = fatias(gini);
-      // cria as crianças na primeira vez; depois só muda a altura (a transição do CSS anima)
       if (palco.children.length !== n) {
         palco.innerHTML = "";
         for (let i = 0; i < n; i++) {
@@ -727,12 +636,12 @@
       const texto = $("gini-texto");
       if (texto) {
         if (gini < 0.01) {
-          texto.textContent = "Com Gini 0, todas as crianças recebem exatamente o mesmo: " + numero(menor * 100, 0) + "% do bolo cada uma. É a igualdade perfeita, que não existe em país nenhum.";
+          texto.textContent = "Com Gini 0, todas as dez parcelas são idênticas (" + numero(menor * 100, 0) + "% cada), situação teórica de igualdade absoluta.";
         } else {
-          texto.textContent = "Com Gini " + numero(gini, 2) + ", a criança que mais recebe fica com " + numero(maior * 100, 0) +
-            "% do bolo, e a que menos recebe, com " + numero(menor * 100, 1) + "%. " +
-            (isFinite(razao) && razao < 1000 ? "É " + numero(razao, razao >= 10 ? 0 : 1) + " vezes mais. " : "É uma diferença enorme. ") +
-            "(É um modelo simples, só para sentir a ideia: o Gini real do Brasil vem de pesquisas como a PNAD.)";
+          texto.textContent = "Com Gini " + numero(gini, 2) + ", a maior parcela concentra " + numero(maior * 100, 0) +
+            "% do bolo, contra " + numero(menor * 100, 1) + "% na menor — " +
+            (isFinite(razao) && razao < 1000 ? "uma razão de " + numero(razao, razao >= 10 ? 0 : 1) + " vezes entre extremos. " : "uma assimetria extrema. ") +
+            "Modelo esquemático baseado em uma curva teórica de concentração.";
         }
       }
     }
@@ -747,15 +656,11 @@
     desenhar(parseFloat(slider.value));
   }
 
-
-  /* ======================================================================
-     6. MÃO NA MASSA 4 — CALCULADORA DO IDH
-     ====================================================================== */
   function iniciarIdh() {
     const s = $("idh-saude"), e = $("idh-educacao"), r = $("idh-renda");
     if (!s || !e || !r) return;
 
-    function faixa(v) {                      // faixas oficiais do PNUD
+    function faixa(v) {
       if (v >= 0.8) return "Muito alto";
       if (v >= 0.7) return "Alto";
       if (v >= 0.55) return "Médio";
@@ -779,11 +684,11 @@
       const nomes = [["saúde", vs], ["educação", ve], ["renda", vr]].sort((a, b) => a[1] - b[1]);
       let txt;
       if (dif < 0.0005) {
-        txt = "As três notas são iguais, então as duas formas de calcular dão o mesmo resultado.";
+        txt = "Com notas equilibradas, média geométrica e média aritmética coincidem.";
       } else {
-        txt = "A média comum daria " + numero(aritmetica, 3) + ", mas o IDH usa a média geométrica e fica em " + numero(geometrica, 3) +
-          ": " + numero(dif, 3) + " a menos. A nota mais baixa (" + nomes[0][0] + ", " + numero(nomes[0][1], 2) +
-          ") puxa o resultado para baixo. A ideia é que uma vida boa não se compensa: um país não “paga” a falta de saúde com muita renda.";
+        txt = "A média aritmética daria " + numero(aritmetica, 3) + ", mas a média geométrica cai para " + numero(geometrica, 3) +
+          " (" + numero(dif, 3) + " abaixo). A menor nota (" + nomes[0][0] + ", " + numero(nomes[0][1], 2) +
+          ") puxa o índice final para baixo e impede que outra área compense o déficit.";
       }
       set("idh-texto", txt);
     }
@@ -800,10 +705,6 @@
     atualizar();
   }
 
-
-  /* ======================================================================
-     7. MÃO NA MASSA 5 — A RÉGUA CORTADA
-     ====================================================================== */
   function iniciarEixo() {
     const svg = $("eixo-svg"), slider = $("eixo-minimo");
     if (!svg || !slider) return;
@@ -812,9 +713,8 @@
     const rotA = svg.getAttribute("data-rotulo-a") || "A", rotB = svg.getAttribute("data-rotulo-b") || "B";
     if (!isFinite(A) || !isFinite(B)) return;
 
-    // área de desenho dentro do viewBox 640 × 360
     const esq = 78, dir = 610, topo = 34, base = 298;
-    const TOPO_ESCALA = Math.ceil(Math.max(A, B) * 20 + 1) / 20;   // um pouco acima da maior barra (ex.: 0,55)
+    const TOPO_ESCALA = Math.ceil(Math.max(A, B) * 20 + 1) / 20;
     const botao = $("eixo-alternar");
     const MINIMO_MANIPULADO = 0.5;
     let cancelar = function () {};
@@ -823,14 +723,12 @@
       while (svg.lastChild && svg.lastChild.nodeName !== "desc") svg.removeChild(svg.lastChild);
 
       const altura = base - topo;
-      // com a régua cortada, o "teto" do gráfico chega perto da maior barra (é isso que exagera a diferença)
       const teto = minimo > 0.0001 ? Math.max(A, B) + Math.max(0.004, Math.max(A, B) - minimo) * 0.3 : TOPO_ESCALA;
       const casas = teto - minimo < 0.1 ? 3 : 2;
       const yDe = (v) => base - ((v - minimo) / (teto - minimo)) * altura;
       const g = criarSvg("g", {});
       svg.appendChild(g);
 
-      // grade e números do eixo vertical
       const ticks = 5;
       for (let i = 0; i <= ticks; i++) {
         const v = minimo + ((teto - minimo) * i) / ticks;
@@ -841,7 +739,6 @@
       g.appendChild(criarSvg("line", { class: "grafico-eixo", x1: esq, x2: esq, y1: topo, y2: base }));
       g.appendChild(criarSvg("line", { class: "grafico-eixo", x1: esq, x2: dir, y1: base, y2: base }));
 
-      // barras
       const largura = 120;
       const dados = [
         { v: A, rot: rotA, cx: esq + (dir - esq) * 0.3, classe: "grafico-barra grafico-barra--a" },
@@ -855,15 +752,13 @@
         g.appendChild(criarSvg("text", { class: "grafico-rotulo", x: d.cx, y: base + 24, "text-anchor": "middle" }, d.rot));
       });
 
-      // marca de "régua cortada": ziguezague perto da base quando o eixo não começa no zero
       if (minimo > 0.0001) {
         const zig = "M " + (esq - 8) + " " + (base - 18) + " l 8 -6 l 8 12 l 8 -12 l 8 6";
         g.appendChild(criarSvg("path", { class: "grafico-corte", d: zig }));
         g.appendChild(criarSvg("text", { class: "grafico-rotulo", x: esq + 6, y: topo - 12, fill: "currentColor" }, "⚠ régua cortada: começa em " + numero(minimo, 2)));
       }
 
-      // textos
-      const fator = A - minimo > 0.0001 ? A / (A - minimo) : Infinity;   // quantas vezes a queda parece maior do que é
+      const fator = A - minimo > 0.0001 ? A / (A - minimo) : Infinity;
       const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
       set("eixo-minimo-saida", numero(minimo, 2));
       set("eixo-fator", isFinite(fator) ? numero(fator, fator >= 10 ? 0 : 1) + " ×" : "enorme");
@@ -873,15 +768,15 @@
       const queda = ((A - B) / A) * 100;
       let manchete, texto;
       if (minimo < 0.02) {
-        manchete = "Manchete que combina com este gráfico: “Desigualdade cai um pouco”.";
-        texto = "Com a régua começando no zero, o desenho mostra o que os dados mostram: uma queda pequena, de " + numero(queda, 1) + "% (de " + numero(A, 3) + " para " + numero(B, 3) + ").";
+        manchete = "Manchete compatível com a escala: “Desigualdade cai um pouco”.";
+        texto = "Com origem no zero, o comprimento das colunas preserva a variação real de " + numero(queda, 1) + "% (de " + numero(A, 3) + " para " + numero(B, 3) + ").";
       } else if (fator < 5) {
-        manchete = "Manchete que combina com este gráfico: “Desigualdade cai”.";
-        texto = "A régua já foi cortada em " + numero(minimo, 2) + ". A queda real continua de " + numero(queda, 1) + "%, mas no desenho ela parece cerca de " + numero(fator, 1) + " vezes maior.";
+        manchete = "Manchete compatível com a escala: “Desigualdade cai”.";
+        texto = "Com o eixo iniciado em " + numero(minimo, 2) + ", a mesma queda de " + numero(queda, 1) + "% passa a ocupar proporção cerca de " + numero(fator, 1) + " vezes maior.";
       } else {
-        manchete = "Manchete que combina com este gráfico: “Desigualdade despenca!”.";
-        texto = "Os números escritos são os mesmos, mas a régua começa em " + numero(minimo, 2) + " e a barra de " + rotB +
-          " parece muito menor que a de " + rotA + ". A queda de " + numero(queda, 1) + "% ganhou cara de desabamento: o desenho exagera cerca de " + numero(fator, 0) + " vezes. É assim que um gráfico engana sem mentir em nenhum número.";
+        manchete = "Manchete compatível com a escala: “Desigualdade despenca!”.";
+        texto = "Os valores de " + rotA + " e " + rotB + " não mudaram, mas cortar a base em " + numero(minimo, 2) +
+          " reduz a segunda coluna e amplia a queda de " + numero(queda, 1) + "% em cerca de " + numero(fator, 0) + " vezes.";
       }
       set("eixo-manchete", manchete);
       set("eixo-texto", texto);
@@ -901,16 +796,12 @@
     desenhar(parseFloat(slider.value));
   }
 
-
-  /* ======================================================================
-     8. MÃO NA MASSA 6 — DESENHOS QUE CRESCEM DEMAIS
-     ====================================================================== */
   function iniciarDesenhos() {
     const svg = $("pict-svg"), slider = $("pict-fator");
     if (!svg || !slider) return;
     const radios = $$('input[name="pict-modo"]');
 
-    const lado = 60, base = 270;   // o desenho original é um quadrado de 60 e fica "apoiado" na linha y = 270
+    const lado = 60, base = 270;
 
     function modoAtual() {
       const marcado = radios.find((r) => r.checked);
@@ -922,7 +813,6 @@
       const f = parseFloat(slider.value);
       const modo = modoAtual();
 
-      // honesto: só a altura cresce (área × f). enganoso: altura e largura crescem (área × f²)
       const larguraNovo = modo === "proporcional" ? lado * f : lado;
       const alturaNovo = lado * f;
       const areaVezes = (larguraNovo * alturaNovo) / (lado * lado);
@@ -943,12 +833,12 @@
 
       const fTxt = numero(f, f % 1 ? 1 : 0);
       if (f === 1) {
-        set("pict-texto", "Com o valor real igual (1 para 1), os dois desenhos são iguais. Aumente o deslizante para ver o que acontece.");
+        set("pict-texto", "Na razão 1 para 1, as duas figuras têm exatamente a mesma área.");
       } else if (modo === "altura") {
-        set("pict-texto", "O número real cresceu " + fTxt + " vezes e o desenho também: só a altura aumentou, então a área ficou " + fTxt + " vezes maior. O olho entende certo.");
+        set("pict-texto", "O valor cresceu " + fTxt + " vezes e apenas a altura acompanhou essa escala, mantendo a área proporcional (" + fTxt + " vezes maior).");
       } else {
-        set("pict-texto", "O número real cresceu " + fTxt + " vezes, mas o desenho cresceu para os dois lados e ocupa " + numero(areaVezes, areaVezes % 1 ? 1 : 0) +
-          " vezes mais espaço. O olho enxerga a área, não a altura, e entende “" + numero(areaVezes, areaVezes % 1 ? 1 : 0) + " vezes”.");
+        set("pict-texto", "O valor subiu " + fTxt + " vezes, mas altura e largura foram multiplicadas juntas: a área ocupada saltou para " +
+          numero(areaVezes, areaVezes % 1 ? 1 : 0) + " vezes o tamanho original.");
       }
       svg.setAttribute("aria-label", "Dois quadrados: o original e outro com área " + numero(areaVezes, 1) + " vezes maior");
     }
@@ -958,10 +848,6 @@
     desenhar();
   }
 
-
-  /* ======================================================================
-     9. LISTA DE VERIFICAÇÃO E MINI-TESTE
-     ====================================================================== */
   function iniciarChecklist() {
     const caixas = $$('.checklist input[type="checkbox"]');
     if (!caixas.length) return;
@@ -975,9 +861,9 @@
         barra.textContent = marcadas + " de " + total;
       }
       if (texto) {
-        if (marcadas === 0) texto.textContent = "Você marcou 0 das " + total + " perguntas. Use a lista da próxima vez que um número chegar até você.";
-        else if (marcadas < total) texto.textContent = "Você marcou " + marcadas + " de " + total + " perguntas. Falta pouco!";
-        else texto.textContent = "Você marcou as " + total + " perguntas. Parabéns: com esse hábito, fica bem mais difícil enganar você com um número ou um gráfico.";
+        if (marcadas === 0) texto.textContent = "Você marcou 0 das " + total + " perguntas. Use esta lista sempre que um número chamar atenção.";
+        else if (marcadas < total) texto.textContent = "Você marcou " + marcadas + " de " + total + " perguntas.";
+        else texto.textContent = "Você marcou todas as " + total + " checagens desta lista.";
       }
     }
     caixas.forEach((c) => c.addEventListener("change", atualizar));
@@ -995,7 +881,6 @@
       $$("label", p).forEach((l) => l.classList.remove("correta", "errada"));
     }
 
-    // se o leitor muda uma resposta depois de corrigir, a marcação daquela pergunta some
     perguntas.forEach((p) => $$('input[type="radio"]', p).forEach((r) => r.addEventListener("change", () => limpar(p))));
 
     function corrigir() {
@@ -1016,7 +901,6 @@
           const certo = $$('input[type="radio"]', p).find((r) => r.value === certa);
           if (certo && certo.closest("label")) certo.closest("label").classList.add("correta");
         }
-        // mostra a explicação de quem respondeu
         const detalhe = p.querySelector(".resposta-detalhe");
         if (detalhe) detalhe.open = true;
       });
@@ -1024,15 +908,15 @@
       const total = perguntas.length;
       if (!resultado) return;
       if (semResposta === total) {
-        resultado.textContent = "Escolha uma resposta em cada pergunta e aperte o botão de novo.";
+        resultado.textContent = "Selecione uma alternativa em cada questão antes de corrigir.";
       } else if (semResposta > 0) {
-        resultado.textContent = "Você acertou " + acertos + " de " + (total - semResposta) + " respondidas. " + (semResposta === 1 ? "Falta 1 pergunta sem resposta." : "Faltam " + semResposta + " perguntas sem resposta.");
+        resultado.textContent = "Você acertou " + acertos + " de " + (total - semResposta) + " respondidas. " + (semResposta === 1 ? "Falta 1 questão sem resposta." : "Faltam " + semResposta + " questões sem resposta.");
       } else if (acertos === total) {
-        resultado.textContent = "Você acertou " + acertos + " de " + total + ". Difícil de enganar!";
+        resultado.textContent = "Você acertou " + acertos + " de " + total + " questões.";
       } else if (acertos === 0) {
-        resultado.textContent = "Você acertou 0 de " + total + ". Sem problema: abra as explicações, elas mostram o raciocínio, e tente de novo.";
+        resultado.textContent = "Você acertou 0 de " + total + ". Confira as justificativas abertas abaixo de cada questão e tente novamente.";
       } else {
-        resultado.textContent = "Você acertou " + acertos + " de " + total + ". Leia as explicações das que errou e tente de novo.";
+        resultado.textContent = "Você acertou " + acertos + " de " + total + ". Veja as explicações das questões erradas e tente novamente.";
       }
     }
 
@@ -1040,9 +924,6 @@
     form.addEventListener("submit", (e) => { e.preventDefault(); corrigir(); });
   }
 
-/* ======================================================================
-     EXTRA — CARTAS À REDAÇÃO (ENVIA PARA O E-MAIL VIA WEB3FORMS)
-     ====================================================================== */
   function iniciarCartas() {
     const form = $("form-cartas");
     const grupo = $("cartas-estrelas");
@@ -1066,7 +947,7 @@
       2: "2 de 5 estrelas — Regular",
       3: "3 de 5 estrelas — Boa edição",
       4: "4 de 5 estrelas — Muito boa",
-      5: "5 de 5 estrelas — Excelente!",
+      5: "5 de 5 estrelas — Excelente",
     };
 
     let notaAtual = 0;
@@ -1170,7 +1051,7 @@
         btnEnviar.disabled = true;
         btnEnviar.textContent = "Enviando...";
       }
-      if (aviso) aviso.textContent = "Enviando sua avaliação para a redação...";
+      if (aviso) aviso.textContent = "Enviando avaliação...";
 
       try {
         const resposta = await fetch("https://api.web3forms.com/submit", {
@@ -1208,7 +1089,7 @@
         if (notaTexto) notaTexto.textContent = "Clique em uma estrela para dar sua nota.";
         if (campoNome) campoNome.value = "";
         if (campoTexto) campoTexto.value = "";
-        if (aviso) aviso.textContent = "Obrigado! Sua avaliação foi enviada para a redação.";
+        if (aviso) aviso.textContent = "Avaliação registrada e enviada para a equipe.";
       } catch (erro) {
         if (aviso) aviso.textContent = "Não foi possível enviar agora. Verifique sua conexão e tente novamente.";
       } finally {
@@ -1231,10 +1112,6 @@
     renderizar();
   }
 
-  /* ======================================================================
-     10. PARTIDA
-     Cada ferramenta é ligada dentro de um "try": se uma delas der erro, as outras continuam funcionando.
-     ====================================================================== */
   function iniciar() {
     [
       iniciarTema, iniciarFonte, iniciarImpressao, iniciarTopo,
